@@ -331,23 +331,6 @@ input:focus-visible, summary:focus-visible {
   font-size: var(--lead-size); line-height: var(--lead-lh);
 }
 
-/* Sottomenu: fascia nel colore d'area, voce corrente e hover bianche, senza filetti */
-.sottomenu ul {
-  max-width: var(--larghezza-max); margin: 0 auto; padding: 0 var(--margine-laterale);
-  list-style: none; display: flex; flex-wrap: wrap; gap: 0;
-}
-.sottomenu li { flex: 1 1 160px; }
-.sottomenu a {
-  display: block; padding: 14px 8px; text-align: center;
-  color: inherit; font-size: 16px; font-weight: 500; text-decoration: none;
-  transition: background-color .2s ease;
-}
-.sottomenu a:hover, .sottomenu a:focus-visible, .sottomenu a[aria-current] {
-  background: var(--mf-bianco); font-weight: 700; text-decoration: none !important;
-}
-.sottomenu.sfondo-viola a:hover, .sottomenu.sfondo-viola a:focus-visible,
-.sottomenu.sfondo-viola a[aria-current] { color: var(--mf-viola-blu); }
-
 /* Pagine lunghe (Info utili): colonna di lettura con sezioni ancorate */
 .pagina-lunga { max-width: 880px; }
 .blocco { padding-bottom: 64px; }
@@ -535,7 +518,7 @@ input:focus-visible, summary:focus-visible {
    ========================================================================== */
 html.accessibile body,
 html.accessibile .header, html.accessibile .footer, html.accessibile section,
-html.accessibile .sottomenu, html.accessibile .tile, html.accessibile [class*="sfondo-"] {
+html.accessibile .tile, html.accessibile [class*="sfondo-"] {
   background: #FFFFFF !important; color: var(--acc-scuro, #251B4B) !important;
 }
 html.accessibile section, html.accessibile .footer { border-top: 2px solid var(--acc-scuro, #251B4B); }
@@ -636,9 +619,6 @@ html.accessibile .dlg label a { text-decoration: underline !important; text-unde
 }
 .tile:hover .tile__bottone, .tile:focus-visible .tile__bottone, .tile:active .tile__bottone {
   border-color: var(--mf-viola-profondo); color: var(--mf-viola-profondo);
-}
-.sottomenu a:hover, .sottomenu a:focus-visible, .sottomenu a:active, .sottomenu a[aria-current] {
-  color: var(--mf-viola-profondo);
 }
 
 /* ---------- Header: tre controlli alti 44 px, distanza 12 px ---------- */
@@ -762,21 +742,6 @@ html.accessibile .dlg label a { text-decoration: underline !important; text-unde
   img.illustrazione, img.decorativa { width: auto; max-height: 120px; }
   img.illustrazione--formiche { height: 96px; }
 
-  /* a) Sottomenu: due voci per riga, ogni voce è un bottone a pillola */
-  .sottomenu ul {
-    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
-    padding-block: 12px;
-  }
-  .sottomenu li { min-width: 0; }
-  .sottomenu a {
-    display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 6px 10px;
-    border: 2px solid currentColor; border-radius: 999px;
-    font-size: 13px; font-weight: 500; letter-spacing: .04em; line-height: 1.2; text-transform: uppercase;
-  }
-  .sottomenu a[aria-current] { font-weight: 700; }
-  /* a2) Partecipa: niente sottomenu, le tessere elencano già le stesse voci */
-  .sottomenu--tessere { display: none; }
-
   /* c) Il prossimo incontro a «tabellone»: occhiello a sinistra, numero a destra */
   .dati { display: block; }
   .dati > div {
@@ -828,11 +793,8 @@ html.accessibile .dlg label a { text-decoration: underline !important; text-unde
 html.accessibile .tile:hover, html.accessibile .tile:focus-visible { color: var(--acc-scuro, #251B4B) !important; }
 
 /* ---------- C31 · Su telefono e tablet (niente mouse) l'effetto del passaggio non resta acceso
-   dopo il tocco: sembra selezionata solo la voce della pagina corrente (aria-current). ---------- */
+   dopo il tocco (C59, 22/11: i sottomenu non ci sono più, resta solo per le tessere). ---------- */
 @media (hover: none) {
-  .sottomenu a:hover:not([aria-current]):not(:focus-visible):not(:active) {
-    background: none; color: inherit; font-weight: 500;
-  }
   .tile:hover:not(:focus-visible):not(:active) { background: var(--c); color: var(--t); }
   .tile:hover:not(:focus-visible):not(:active) .tile__bottone { border-color: currentColor; color: inherit; }
 }
@@ -842,15 +804,6 @@ html.accessibile .tile:hover, html.accessibile .tile:focus-visible { color: var(
 @media (max-width: 599px) {
   .dati + .riga-azione--prima { margin-top: 0; }
   .dati:has(+ .riga-azione--prima) > div:last-child { border-bottom: 0; }
-}
-
-/* ---------- C50 · Sottomenu delle call in due gruppi (Sarah 6): prima le call per chi partecipa,
-   poi quelle per il pubblico (Moon Walk, Registrazione, Partecipa ai laboratori).
-   Un gruppo senza voci visibili (date spente) sparisce; la linea c'è solo se si vedono tutti e due. ---------- */
-.sottomenu ul:not(:has(> li:not([hidden]))) { display: none; }
-.sottomenu ul:has(> li:not([hidden])) + ul:has(> li:not([hidden])) {
-  /* linea larga quanto le voci (non sui margini laterali) */
-  background: linear-gradient(currentColor, currentColor) center top / calc(100% - 2 * var(--margine-laterale)) 2px no-repeat;
 }
 
 /* ---------- C51 · Tessere di Partecipa sul telefono (Sarah 7): titolo in alto, freccia sempre
@@ -964,7 +917,7 @@ html.accessibile .dlg-input, html.accessibile .dlg-chiudi { border-color: var(--
 /* Pagine di lettura (Privacy e cookie, Accessibilità del sito, Area stampa) · PROPOSTA DA VALIDARE CON SARAH
    Regola del 2/11: su computer titolo a sinistra e testo a destra, allineati in alto; su telefono uno sotto l'altro.
    Fondo bianco e testo viola-blu (il bianco è il colore delle pagine di lettura), filetto tra un blocco e l'altro.
-   Stesso hero e stesso sottomenu ad ancore delle altre pagine. */
+   Stesso hero delle altre pagine (C59, 22/11: niente più sottomenu). */
 .lettura { background: var(--mf-bianco); color: var(--mf-viola-blu); padding-block: var(--spazio-sezione); }
 .lettura a { color: var(--mf-viola-blu); }
 .lettura__blocco {

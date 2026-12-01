@@ -232,24 +232,6 @@
       });
       header.querySelectorAll('.menu a').forEach(function (a) { a.addEventListener('click', function () { chiudi(false); }); });
     }
-
-    // Sottomenu con ancore (es. Il festival): la voce della sezione che si sta leggendo diventa
-    // "corrente" (aria-current="location", grassetto) mentre si scorre la pagina.
-    var voci = [].slice.call(document.querySelectorAll('.sottomenu a[href^="#"]')).filter(function (a) {
-      return a.getAttribute('href').length > 1 && document.getElementById(a.getAttribute('href').slice(1));
-    });
-    if (voci.length > 1 && 'IntersectionObserver' in window) {
-      var segna = function (id) {
-        voci.forEach(function (a) {
-          if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'location');
-          else if (a.getAttribute('aria-current') === 'location') a.removeAttribute('aria-current');
-        });
-      };
-      var oss = new IntersectionObserver(function (righe) {
-        righe.forEach(function (r) { if (r.isIntersecting) segna(r.target.id); });
-      }, { rootMargin: '-45% 0px -50% 0px' });
-      voci.forEach(function (a) { oss.observe(document.getElementById(a.getAttribute('href').slice(1))); });
-    }
   });
 
   // C51 · Tessere di Partecipa (Sarah 8): colori mescolati sulle tessere visibili, in un giro di 6 colori

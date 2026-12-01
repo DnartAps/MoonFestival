@@ -1,5 +1,5 @@
 /* Moon Festival · link ai moduli che si accendono e spengono con le date (ambito: Simone, funzioni)
-   Ogni elemento con data-finestra="<modulo>" (voce di sottomenu, tessera di Partecipa, bottone)
+   Ogni elemento con data-finestra="<modulo>" (tessera di Partecipa, bottone, voce di menu)
    si vede solo mentre quel modulo è aperto, con le date di js/moduli-config.js.
    La voce della pagina in cui ti trovi resta sempre visibile.
    Con restaVisibile: true (moduli-config.js) i link restano anche dopo la chiusura: la pagina dice che la call è chiusa.
