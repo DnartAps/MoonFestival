@@ -28,10 +28,10 @@ INDICIZZA = False                    # False = noindex (sito non ancora finito)
 IMMAGINE = "assets/img/condivisione/Ilum-collettivo_MoonFestival_5ed_borgo-notte_condivisione.jpg"
 IMMAGINE_W, IMMAGINE_H = 1200, 630
 # C49 (Sarah 2): immagine di condivisione per sezione, 1200×630, con il suo testo alternativo (chiave di testi.js)
-_PARTECIPA = ("assets/img/condivisione/Stefano-Druetta_MoonFestival_3ed_piazza_condivisione.jpg",
+_OPEN_CALL = ("assets/img/condivisione/Stefano-Druetta_MoonFestival_3ed_piazza_condivisione.jpg",
               "alt.Stefano-Druetta_MoonFestival_3ed_piazza")
 IMMAGINI_SEZIONE = {
-    **{p: _PARTECIPA for p in ("partecipa.html", "call-artisti.html", "call-installazioni.html", "call-laboratori.html",
+    **{p: _OPEN_CALL for p in ("open-call.html", "call-artisti.html", "call-installazioni.html", "call-laboratori.html",
                                "call-volontari.html", "call-cantina.html", "call-adotta.html", "moon-walk.html",
                                "registrazione.html", "iscrizione-laboratori.html")},
     "programma.html": ("assets/img/condivisione/Stefano-Druetta_MoonFestival_3ed_performer-viola_condivisione.jpg",

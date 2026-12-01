@@ -836,12 +836,12 @@ html.accessibile .tile:hover, html.accessibile .tile:focus-visible { color: var(
   margin: 8px -10px; padding: 4px 10px; border-bottom-color: transparent;
   background: var(--c); color: var(--t); font-weight: 600;
 }
-.menu a[href="programma.html"][aria-current] { --c: var(--mf-giallo); --t: var(--mf-viola-blu); }
-.menu a[href="partecipa.html"][aria-current],
-.menu a[href="sostieni.html"][aria-current] { --c: var(--mf-arancio); --t: var(--mf-viola-profondo); }
-.menu a[href="info-utili.html"][aria-current] { --c: var(--mf-blu); --t: var(--mf-viola-profondo); }
-.menu a[href="accessibilita.html"][aria-current] { --c: var(--mf-rosa); --t: var(--mf-viola-blu); }
-.menu a[href="sostenibilita.html"][aria-current] { --c: var(--mf-verde); --t: var(--mf-viola-profondo); }
+/* C77 (01/12): colori per voce con data-interno, che resta uguale anche con ?lang=en (l'href no) */
+.menu a[data-interno="programma.html"][aria-current] { --c: var(--mf-giallo); --t: var(--mf-viola-blu); }
+.menu a[data-interno="open-call.html"][aria-current],
+.menu a[data-interno="sostieni.html"][aria-current] { --c: var(--mf-arancio); --t: var(--mf-viola-profondo); }
+.menu a[data-interno="info-utili.html"][aria-current] { --c: var(--mf-blu); --t: var(--mf-viola-profondo); }
+.menu a[data-interno="sostenibilita.html"][aria-current] { --c: var(--mf-verde); --t: var(--mf-viola-profondo); }
 .menu a[aria-current]:hover { text-decoration: none !important; }
 /* Sulle altre voci, col mouse: sottolineatura più spessa e un po' più distante dal testo */
 @media (hover: hover) {

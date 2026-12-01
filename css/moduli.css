@@ -121,7 +121,6 @@ html.accessibile .mod-input, html.accessibile .mod-bottone span, html.accessibil
 html.accessibile .mod-bottone input:checked + span { background: var(--acc-scuro, #251B4B); color: #FFF; }
 html.accessibile .mod-stella { color: var(--acc-scuro, #251B4B); }
 html.accessibile .mod-esito, html.accessibile .mod-esito--ok { background: #FFF; border-color: var(--acc-scuro, #251B4B); }
-.menu a[aria-current="location"] { border-bottom-color: var(--mf-viola-blu); } /* sezione corrente nel menu (pagine delle call) */
 #modulo { scroll-margin-top: 110px; }
 
 /* Ritocchi 9/11 (richiesta di Simone, da validare con Sarah):
