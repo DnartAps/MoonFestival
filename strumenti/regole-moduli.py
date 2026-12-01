@@ -28,11 +28,9 @@ CONTATTI = [
     ("cellulare", "Cellulare", "tel", False), ("messaggio", "Messaggio", "area", False),
     ("privacy", "Consenso · privacy", "consenso", True), ("newsletter", "Consenso · newsletter", "consenso", False),
 ]
-# Domande previste ma non ancora nel foglio Domande (C16, regola "contenuti" del 19/11/2026)
-EXTRA = {
-    m: [("pausa_cura", "Anche la Luna ha le sue fasi (pausa di cura)", "area", False, 2000)]
-    for m in ("artisti", "installazioni", "laboratori")
-}
+# Intestazioni corte delle colonne nel file Candidature, al posto della domanda intera
+# (pausa_cura: dal 01/12/2026 è nel foglio Domande, C84; l'intestazione resta quella dello script 7.0)
+ETICHETTE = {"pausa_cura": "Anche la Luna ha le sue fasi (pausa di cura)"}
 
 
 def leggi_moduli():
@@ -53,13 +51,11 @@ def regole():
                 if q["tipo"] == "file":
                     f[q["id"]] = [q["et"]["it"], int(q.get("multipli") or 1), q.get("accetta", ""), 1 if sempre else 0]
                     continue
-                et = "Consenso · " + q["id"] if q["tipo"] == "consenso" else q["et"]["it"]
+                et = "Consenso · " + q["id"] if q["tipo"] == "consenso" else ETICHETTE.get(q["id"], q["et"]["it"])
                 c[q["id"]] = [et, q["tipo"], 1 if sempre else 0, int(q.get("max") or 0)]
         quando = "all’inizio del Moon Lab" if m == "moon-lab" else "all’inizio del festival"
         c["eta_calcolata"] = ["Età " + quando + " (calcolata)", "numero", 0, 0]
         c["maggiorenne"] = ["Maggiorenne " + quando + " (calcolato)", "testo", 0, 0]
-        for (i, et, t, o, mx) in EXTRA.get(m, []):
-            c.setdefault(i, [et, t, 1 if o else 0, mx])
         R[m] = {"c": c, "f": f}
     R["contatti"] = {"c": {i: [et, t, 1 if o else 0, 0] for (i, et, t, o) in CONTATTI}, "f": {}}
     return R

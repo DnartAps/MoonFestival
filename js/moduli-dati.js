@@ -5,7 +5,7 @@
 
    Tipi: testo, area (testo lungo), email, tel, data, numero, link, cap (5 cifre), comune (si sceglie tra i comuni
    del CAP, elenco in js/comuni-cap.js), scelta (una sola), scelte (più risposte), file, consenso (casella),
-   info (solo testo da leggere). Aggiornato dal foglio del 16/11/2026.
+   info (solo testo da leggere). Aggiornato dal foglio del 01/12/2026.
    "se": il campo compare solo se un altro campo ha un certo valore (vale: uno o più valori; non; piuDi).
    Un "se" su una pagina (blocco) apre la pagina intera solo con quella risposta.
    "fonte": opzioni prese dal programma (laboratori e loro turni). */
@@ -1636,6 +1636,36 @@ window.MOON_MODULI = {
     }
    },
    {
+    "id": "anche-la-luna-ha-le-sue-fasi-facoltativa",
+    "titolo": {
+     "it": "Anche la Luna ha le sue fasi (facoltativa)",
+     "en": "Even the Moon has its phases (optional)"
+    },
+    "campi": [
+     {
+      "id": "pausa_cura_info",
+      "tipo": "info",
+      "et": {
+       "it": "In Europa chi si prende cura di figli o familiari spesso deve rallentare o fermare il lavoro, e alle donne succede più spesso. Nel mondo dell'arte, fatto di progetti, reti e viaggi, una pausa così pesa ancora di più. Guardando le nostre call abbiamo visto che arrivano meno candidature da donne, e vogliamo capire perché.",
+       "en": "Across Europe, people who care for children or relatives often have to slow down or stop working, and it happens more often to women. In the arts, built on projects, networks and travel, a break like this weighs even more. Looking at our calls, we've seen fewer applications from women, and we want to understand why."
+      }
+     },
+     {
+      "id": "pausa_cura",
+      "tipo": "area",
+      "et": {
+       "it": "Ti è capitato di mettere in pausa o rallentare il tuo lavoro artistico per prenderti cura di qualcuno? Se ti va, raccontaci com'è andata. Bastano due righe.",
+       "en": "Have you ever had to pause or slow down your artistic work to take care of someone? If you feel like it, tell us how it went. A couple of lines is plenty."
+      },
+      "aiuto": {
+       "it": "La leggono solo le persone dello staff e non conta per la selezione.",
+       "en": "Only our staff will read it, and it is not used for selection."
+      },
+      "max": 2000
+     }
+    ]
+   },
+   {
     "id": "prima-di-salutarci",
     "titolo": {
      "it": "Prima di salutarci",
@@ -2451,25 +2481,6 @@ window.MOON_MODULI = {
       ]
      },
      {
-      "id": "quando",
-      "tipo": "scelta",
-      "obbl": true,
-      "et": {
-       "it": "L’installazione resta per tutto il festival?",
-       "en": "Does the installation stay for the whole festival?"
-      },
-      "opz": [
-       {
-        "it": "Sì, tutti e tre i giorni",
-        "en": "Yes, all three days"
-       },
-       {
-        "it": "Solo in alcuni momenti",
-        "en": "Only at certain times"
-       }
-      ]
-     },
-     {
       "id": "alert",
       "tipo": "scelte",
       "obbl": true,
@@ -3057,6 +3068,36 @@ window.MOON_MODULI = {
      "it": "Puoi caricare i file qui sotto oppure incollare dei link. Foto in JPG o PNG, documenti in PDF, massimo 10 MB per file.",
      "en": "You can upload files below or paste links. Photos as JPG or PNG, documents as PDF, up to 10 MB per file."
     }
+   },
+   {
+    "id": "anche-la-luna-ha-le-sue-fasi-facoltativa",
+    "titolo": {
+     "it": "Anche la Luna ha le sue fasi (facoltativa)",
+     "en": "Even the Moon has its phases (optional)"
+    },
+    "campi": [
+     {
+      "id": "pausa_cura_info",
+      "tipo": "info",
+      "et": {
+       "it": "In Europa chi si prende cura di figli o familiari spesso deve rallentare o fermare il lavoro, e alle donne succede più spesso. Nel mondo dell'arte, fatto di progetti, reti e viaggi, una pausa così pesa ancora di più. Guardando le nostre call abbiamo visto che arrivano meno candidature da donne, e vogliamo capire perché.",
+       "en": "Across Europe, people who care for children or relatives often have to slow down or stop working, and it happens more often to women. In the arts, built on projects, networks and travel, a break like this weighs even more. Looking at our calls, we've seen fewer applications from women, and we want to understand why."
+      }
+     },
+     {
+      "id": "pausa_cura",
+      "tipo": "area",
+      "et": {
+       "it": "Ti è capitato di mettere in pausa o rallentare il tuo lavoro artistico per prenderti cura di qualcuno? Se ti va, raccontaci com'è andata. Bastano due righe.",
+       "en": "Have you ever had to pause or slow down your artistic work to take care of someone? If you feel like it, tell us how it went. A couple of lines is plenty."
+      },
+      "aiuto": {
+       "it": "La leggono solo le persone dello staff e non conta per la selezione.",
+       "en": "Only our staff will read it, and it is not used for selection."
+      },
+      "max": 2000
+     }
+    ]
    },
    {
     "id": "prima-di-salutarci",
@@ -4515,6 +4556,36 @@ window.MOON_MODULI = {
     }
    },
    {
+    "id": "anche-la-luna-ha-le-sue-fasi-facoltativa",
+    "titolo": {
+     "it": "Anche la Luna ha le sue fasi (facoltativa)",
+     "en": "Even the Moon has its phases (optional)"
+    },
+    "campi": [
+     {
+      "id": "pausa_cura_info",
+      "tipo": "info",
+      "et": {
+       "it": "In Europa chi si prende cura di figli o familiari spesso deve rallentare o fermare il lavoro, e alle donne succede più spesso. Nel mondo dell'arte, fatto di progetti, reti e viaggi, una pausa così pesa ancora di più. Guardando le nostre call abbiamo visto che arrivano meno candidature da donne, e vogliamo capire perché.",
+       "en": "Across Europe, people who care for children or relatives often have to slow down or stop working, and it happens more often to women. In the arts, built on projects, networks and travel, a break like this weighs even more. Looking at our calls, we've seen fewer applications from women, and we want to understand why."
+      }
+     },
+     {
+      "id": "pausa_cura",
+      "tipo": "area",
+      "et": {
+       "it": "Ti è capitato di mettere in pausa o rallentare il tuo lavoro artistico per prenderti cura di qualcuno? Se ti va, raccontaci com'è andata. Bastano due righe.",
+       "en": "Have you ever had to pause or slow down your artistic work to take care of someone? If you feel like it, tell us how it went. A couple of lines is plenty."
+      },
+      "aiuto": {
+       "it": "La leggono solo le persone dello staff e non conta per la selezione.",
+       "en": "Only our staff will read it, and it is not used for selection."
+      },
+      "max": 2000
+     }
+    ]
+   },
+   {
     "id": "prima-di-salutarci",
     "titolo": {
      "it": "Prima di salutarci",
@@ -4879,6 +4950,14 @@ window.MOON_MODULI = {
     },
     "campi": [
      {
+      "id": "assicurazione",
+      "tipo": "info",
+      "et": {
+       "it": "Chi partecipa al Moon Lab è copert* dall'assicurazione di Dnart APS come volontari* dell'associazione.",
+       "en": "Moon Lab participants are covered by Dnart APS insurance as volunteers of the association."
+      }
+     },
+     {
       "id": "formazione",
       "tipo": "scelta",
       "obbl": true,
@@ -5082,6 +5161,10 @@ window.MOON_MODULI = {
      "it": "Scenografia, allestimento e luci",
      "en": "Set design, installation and lighting"
     },
+    "se": {
+     "campo": "gruppo",
+     "vale": "Scenografia, allestimento e luci"
+    },
     "campi": [
      {
       "id": "scen_info",
@@ -5261,17 +5344,17 @@ window.MOON_MODULI = {
        "en": "Photos, portfolio, Instagram, Drive. Check that the link opens."
       }
      }
-    ],
-    "se": {
-     "campo": "gruppo",
-     "vale": "Scenografia, allestimento e luci"
-    }
+    ]
    },
    {
     "id": "media",
     "titolo": {
      "it": "Media",
      "en": "Media"
+    },
+    "se": {
+     "campo": "gruppo",
+     "vale": "Media: foto, video, grafica, social"
     },
     "campi": [
      {
@@ -5467,17 +5550,17 @@ window.MOON_MODULI = {
        "en": "Portfolio, Instagram, Vimeo, YouTube, Drive: even a single piece of work is fine. Check that the link opens."
       }
      }
-    ],
-    "se": {
-     "campo": "gruppo",
-     "vale": "Media: foto, video, grafica, social"
-    }
+    ]
    },
    {
     "id": "produzione-e-organizzazione",
     "titolo": {
      "it": "Produzione e organizzazione",
      "en": "Production and organisation"
+    },
+    "se": {
+     "campo": "gruppo",
+     "vale": "Produzione e organizzazione"
     },
     "campi": [
      {
@@ -5577,17 +5660,17 @@ window.MOON_MODULI = {
        }
       ]
      }
-    ],
-    "se": {
-     "campo": "gruppo",
-     "vale": "Produzione e organizzazione"
-    }
+    ]
    },
    {
     "id": "accoglienza-e-awareness",
     "titolo": {
      "it": "Accoglienza e awareness",
      "en": "Welcome and awareness"
+    },
+    "se": {
+     "campo": "gruppo",
+     "vale": "Accoglienza e awareness"
     },
     "campi": [
      {
@@ -5647,17 +5730,17 @@ window.MOON_MODULI = {
        }
       ]
      }
-    ],
-    "se": {
-     "campo": "gruppo",
-     "vale": "Accoglienza e awareness"
-    }
+    ]
    },
    {
     "id": "cucina-e-convivialit",
     "titolo": {
      "it": "Cucina e convivialità",
      "en": "Kitchen and conviviality"
+    },
+    "se": {
+     "campo": "gruppo",
+     "vale": "Cucina e convivialità"
     },
     "campi": [
      {
@@ -5695,11 +5778,7 @@ window.MOON_MODULI = {
        }
       ]
      }
-    ],
-    "se": {
-     "campo": "gruppo",
-     "vale": "Cucina e convivialità"
-    }
+    ]
    },
    {
     "id": "vita-al-campo",
@@ -6087,18 +6166,6 @@ window.MOON_MODULI = {
        "en": "Suggestions, needs, things this form did not ask, or mistakes you noticed."
       },
       "max": 1000
-     },
-     {
-      "id": "assicurazione",
-      "tipo": "info",
-      "et": {
-       "it": "Durante il Moon Lab sei copert* dall’assicurazione di Dnart APS, come volontari* dell’associazione.",
-       "en": "During the Moon Lab you are covered by Dnart APS insurance, as a volunteer of the association."
-      },
-      "aiuto": {
-       "it": "Non c’è nessuna tessera da fare.",
-       "en": "There is no membership card to get."
-      }
      },
      {
       "id": "liberatoria",
@@ -6556,6 +6623,10 @@ window.MOON_MODULI = {
      "it": "Media",
      "en": "Media"
     },
+    "se": {
+     "campo": "gruppo",
+     "vale": "Media: foto, video, racconto del festival"
+    },
     "campi": [
      {
       "id": "media_info",
@@ -6750,11 +6821,7 @@ window.MOON_MODULI = {
        "en": "Portfolio, Instagram, Vimeo, YouTube, Drive: even a single piece of work is fine. Check that the link opens."
       }
      }
-    ],
-    "se": {
-     "campo": "gruppo",
-     "vale": "Media: foto, video, racconto del festival"
-    }
+    ]
    },
    {
     "id": "a-tavola",

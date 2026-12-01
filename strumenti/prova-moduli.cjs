@@ -15,6 +15,8 @@
      --moduli a,b,…         solo questi moduli (es. artisti,adotta)
      --lingue it,en         di base tutte e due
      --vedi                 apre Chrome visibile invece che nascosto
+     --axe                  controlla ogni passo con axe (WCAG 2.2 AA; serve .claude/axe.min.js) e scrive
+                            nel rapporto i passi visti e gli id delle risposte inviate (C84)
    Serve playwright-core (in .claude/node, fuori da git) e Google Chrome installato.
    Alla fine scrive l'elenco degli invii (modulo, lingua, email, esito) in .claude/prove/ (fuori da git):
    serve per ritrovare e cancellare le righe di prova. */
@@ -40,6 +42,18 @@ const INVIA = arg.includes('--invia');
 const SITO = (opz('sito') || 'https://dnartaps.github.io/MoonFestival/').replace(/\/?$/, '/');
 const MODULI = (opz('moduli') || Object.keys(PAGINE).join(',')).split(',');
 const LINGUE = (opz('lingue') || 'it,en').split(',');
+const AXE = arg.includes('--axe') ? fs.readFileSync(path.join(__dirname, '..', '.claude', 'axe.min.js'), 'utf8') : null;
+async function controllaAxe(page, r) {
+  if (!AXE) return;
+  const titolo = await page.$eval('.mod-blocco:not([hidden]) .mod-blocco__titolo', l => l.textContent.trim()).catch(() => '?');
+  r.passi.push(titolo);
+  /* dopo «Avanti» la pagina scorre: si aspetta che sia ferma, se no l'header fisso copre per un attimo un campo */
+  await page.evaluate(() => new Promise(ok => { let y = -1, n = 0; const t = setInterval(() => { if (scrollY === y && ++n > 3) { clearInterval(t); ok(); } else if (scrollY !== y) { y = scrollY; n = 0; } }, 100); }));
+  if (!(await page.evaluate(() => !!window.axe))) await page.evaluate(AXE);
+  const v = await page.evaluate(() => window.axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] } })
+    .then(x => x.violations.map(v => v.id + ' (' + v.nodes.length + ': ' + v.nodes.slice(0, 2).map(n => n.target.join(' ')).join(', ') + ')')));
+  if (v.length) r.axe.push(titolo + ': ' + v.join(', '));
+}
 const [utente, dominio] = email.split('@');
 let numero = 0;
 const prossimaEmail = () => utente + '+prova' + (++numero) + '@' + dominio;
@@ -111,7 +125,7 @@ async function compilaPasso(page, mail) {
 const errori = page => page.$$eval('.mod-riepilogo li', l => l.map(x => x.textContent.trim()));
 
 async function prova(browser, modulo, lingua, conErrori) {
-  const mail = prossimaEmail(), r = { modulo, lingua, email: mail, esito: '', note: [] };
+  const mail = prossimaEmail(), r = { modulo, lingua, email: mail, esito: '', note: [], passi: [], axe: [] };
   const ctx = await browser.newContext({ locale: lingua === 'en' ? 'en-GB' : 'it-IT' });
   const page = await ctx.newPage();
   const consoleErr = []; page.on('pageerror', e => consoleErr.push(String(e)));
@@ -127,6 +141,7 @@ async function prova(browser, modulo, lingua, conErrori) {
       const e = await errori(page); r.note.push('obbligatoria vuota: ' + (e.length ? 'fermato (' + e.length + ' errori)' : 'NON FERMATO'));
     }
     for (let passo = 0; passo < 25; passo++) {
+      await controllaAxe(page, r);
       await compilaPasso(page, mail);
       if (conErrori && !r.note.some(n => n.startsWith('file grande'))) {   /* 2) file sopra i 10 MB */
         const f = (await page.evaluate(LEGGI)).find(d => d.tipo === 'file' && /pdf/.test(d.accetta));
@@ -153,6 +168,7 @@ async function prova(browser, modulo, lingua, conErrori) {
     const ok = await page.$('.mod-esito--ok');
     r.esito = ok ? 'inviato' : 'ERRORE: ' + (await page.textContent('.mod-esito')).trim();
     if (inviato) r.note.push(inviato.campi.length + ' risposte, ' + inviato.file.length + ' file');
+    if (inviato && AXE) { r.inviati = inviato.campi.map(c => c.id || c.nome); r.note.push('axe: ' + (r.axe.length ? r.axe.join(' | ') : '0 violazioni in ' + r.passi.length + ' passi')); }
   } catch (e) { r.esito = 'ERRORE dello script di prova: ' + String(e.message || e).split('\n')[0]; }
   finally {
     if (consoleErr.length) r.note.push('console: ' + consoleErr.slice(0, 3).join(' | '));
