@@ -12,7 +12,7 @@
         Tutto questo vale solo con attivi: true in js/periodi.js (in anteprima si vede tutto).
    Regole del 9/11/2026 (sito-funzioni, punto 18), date e orari aggiornati il 16/11/2026 (punti 22 e 24). */
 window.MOON_MODULI_CONFIG = {
-  url: 'https://script.google.com/macros/s/AKfycbxVaChP5XGG70gqAlL-yAGCmgA31C-NU1riX8o7DHrGUWlf2bJV0txWJxCyrDCA8ME/exec',
+  url: 'https://script.google.com/macros/s/AKfycby8em57Wjb8VFGwAyD6vFssylFwXlK5nM-DNpJH3QmPuaZPdpsc2-zHX3WewGoPO1c/exec',
   edizione: '2027',
   stato: {
     artisti: { apre: '2027-02-15', chiude: '2027-04-15', restaVisibile: true },
