@@ -15,6 +15,7 @@ Uso, dalla cartella del sito (serve Pillow: python3 -m pip install pillow):
     python3 strumenti/gallery.py 2026 moon-lab ~/Downloads/gallery/2026-moon-lab
     python3 strumenti/gallery.py 2024 festival ~/Downloads/gallery/2024
 Poi: python3 strumenti/seo.py && python3 strumenti/ricerca.py
+Per rifare solo pagine e testi (senza le foto): python3 strumenti/gallery.py --pagine
 Senza --credito la foto non ha credito (regola "contenuti": senza nome nessun credito).
 """
 import argparse
@@ -34,7 +35,8 @@ ANNI = [2026, 2025, 2024, 2023, 2022]          # fila degli anni (senza foto: tr
 EDIZIONE = {2026: 5, 2025: 4, 2024: 3, 2023: 2, 2022: 1}
 EN_ORD = {1: "1st", 2: "2nd", 3: "3rd"}
 # titolo di ogni edizione dalla pagina Edizioni
-TITOLO = {2026: "ATTIDICURA", 2025: "Moon Festival 2025", 2024: "Moon Festival 2024"}
+# tema dell'edizione dopo l'anno («2026 · Atti di cura»); senza tema solo l'anno (C71, 22/11/2026)
+TEMA = {2026: "Atti di cura"}
 SEZIONI = {"festival": ("Moon Festival", "Moon Festival"), "moon-lab": ("Moon Lab", "Moon Lab")}
 MINIATURA, GRANDE, QUALITA = 600, 1200, 75
 ESTENSIONI = (".jpg", ".jpeg", ".heic", ".heif", ".tif", ".tiff", ".webp")
@@ -167,7 +169,7 @@ def pagina(anno, dati):
             + '</section>')
     unico = dati["sezioni"][0] if len(dati["sezioni"]) == 1 else None
     lead = f"{tot} foto" + (f' · © {unico["fotografo"]}' if unico and unico["fotografo"] else "")
-    tit = TITOLO.get(anno, f"Moon Festival {anno}")
+    tit = f"{anno} · {TEMA[anno]}" if anno in TEMA else str(anno)
     main = (
         '<main id="contenuto">\n'
         '<section class="sfondo-viola"><div class="contenitore hero-pagina__inner">'
@@ -176,7 +178,7 @@ def pagina(anno, dati):
         '<a href="edizioni.html" data-interno="edizioni.html" data-t="area.edizioni">Edizioni</a> <span aria-hidden="true">/</span> '
         f'<span aria-current="page">Gallery {anno}</span></p></nav>'
         f'<p class="occhiello" data-t="gal.{anno}.o">Gallery · {ordinale(EDIZIONE[anno], "it")} edizione</p>'
-        f'<h1 class="h1" data-t="gal.{anno}.h1">{anno} · {tit}</h1>'
+        f'<h1 class="h1" data-t="gal.{anno}.h1">{tit}</h1>'
         f'<p class="lead" data-t="gal.{anno}.lead">{lead}</p>'
         + fila_anni(anno) +
         '</div></section>\n' + "\n".join(sez_html) + '\n</main>')
@@ -189,7 +191,7 @@ def pagina(anno, dati):
     T[f"descr.gallery-{anno}"] = (f"Le foto del Moon Festival {anno}: {tot} immagini dal borgo di San Raffaele Cimena.",
                                   f"Photos from Moon Festival {anno}: {tot} images from the village of San Raffaele Cimena.")
     T[f"gal.{anno}.o"] = (f"Gallery · {ordinale(EDIZIONE[anno], 'it')} edizione", f"Gallery · {ordinale(EDIZIONE[anno], 'en')} edition")
-    T[f"gal.{anno}.h1"] = (f"{anno} · {tit}", f"{anno} · {tit}")
+    T[f"gal.{anno}.h1"] = (tit, tit)
     T[f"gal.{anno}.lead"] = (lead, lead.replace(" foto", " photos", 1))
     for z in dati["sezioni"]:
         k = f"gal.{anno}.{z['id']}"
@@ -200,6 +202,12 @@ def pagina(anno, dati):
 
 
 def main():
+    if sys.argv[1:] == ["--pagine"]:   # rifà solo pagine e testi, senza toccare le foto
+        for anno in ANNI:
+            if os.path.exists(os.path.join(CARTELLA, "js", f"gallery-{anno}.js")):
+                pagina(anno, leggi_dati(anno))
+        print("Pagine rifatte. Ora: python3 strumenti/seo.py && python3 strumenti/ricerca.py")
+        return
     a = argparse.ArgumentParser(description="Gallery per edizione (C70)")
     a.add_argument("anno", type=int)
     a.add_argument("sezione", help="festival oppure moon-lab")

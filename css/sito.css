@@ -1065,7 +1065,7 @@ html.accessibile .video__bottone { background: var(--acc-scuro, #251B4B); border
 .gal-sezione__testa { padding-block: 32px 16px; }
 .gal-sezione__testa .h2 { margin: 0; }
 .gal-sezione__testa p { margin: 6px 0 0; }
-.gal-griglia { display: flex; flex-direction: column; gap: 6px; padding-inline: var(--margine-laterale); }
+.gal-griglia { display: flex; flex-direction: column; gap: 6px; max-width: var(--larghezza-max); margin-inline: auto; padding-inline: var(--margine-laterale); }
 .gal-riga { display: flex; gap: 6px; }
 .gal-foto { display: block; min-width: 0; padding: 0; border: 0; background: var(--mf-segnaposto-scuro); cursor: zoom-in; }
 .gal-foto img { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -1073,31 +1073,35 @@ html.accessibile .video__bottone { background: var(--acc-scuro, #251B4B); border
 .gal-altre { margin-top: 32px; text-align: center; }
 .gal-altre .bottone { cursor: pointer; background: transparent; }
 html.gal-bloccata { overflow: hidden; }
-.gal-aperta {
-  position: fixed; inset: 0; z-index: 1000; display: grid; grid-template-rows: auto minmax(0, 1fr) auto;
-  background: #120D26; color: var(--mf-bianco);
-}
-.gal-aperta__testa { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px var(--margine-laterale); }
-.gal-aperta__titolo { margin: 0; font-size: 15px; font-weight: 600; letter-spacing: .02em; }
+/* C71 · Foto aperta: la foto occupa tutto lo schermo (intera, il lato più lungo arriva al bordo);
+   edizione e numero, X, frecce e credito stanno sempre negli stessi punti dello schermo, sopra la foto,
+   su un fondo viola scurissimo semitrasparente che si legge su ogni foto (bianco su almeno 5:1). */
+.gal-aperta { position: fixed; inset: 0; z-index: 1000; background: #120D26; color: var(--mf-bianco); }
+.gal-aperta__corpo, .gal-aperta__foto { position: absolute; inset: 0; margin: 0; }
+.gal-aperta__foto { display: flex; align-items: center; justify-content: center; }
+.gal-aperta__foto img { display: block; width: auto; height: auto; max-width: 100vw; max-height: 100vh; max-height: 100dvh; }
+.gal-aperta__vela { background: rgba(18, 13, 38, .6); }
+.gal-aperta__titolo { position: absolute; top: 12px; left: 12px; z-index: 2; margin: 0; padding: 6px 12px; border-radius: 999px;
+  background: rgba(18, 13, 38, .6); font-size: 15px; font-weight: 600; letter-spacing: .02em; }
 .gal-aperta__tondo {
-  display: grid; place-items: center; flex: none; width: 44px; height: 44px; padding: 0;
-  border: 2px solid var(--mf-bianco); border-radius: 50%; background: transparent; color: var(--mf-bianco);
-  font: inherit; font-size: 28px; line-height: 1; cursor: pointer;
+  position: absolute; z-index: 2; display: grid; place-items: center; width: 36px; height: 36px; padding: 0;
+  border: 2px solid var(--mf-bianco); border-radius: 50%; background: rgba(18, 13, 38, .6); color: var(--mf-bianco);
+  font: inherit; font-size: 22px; line-height: 1; cursor: pointer;
 }
-.gal-aperta__freccia { width: 52px; height: 52px; font-size: 34px; }
+.gal-aperta__chiudi { top: 12px; right: 12px; }
+.gal-aperta__freccia { top: 50%; width: 42px; height: 42px; margin-top: -21px; font-size: 28px; }
+.gal-aperta__prec { left: 12px; }
+.gal-aperta__succ { right: 12px; }
 .gal-aperta__tondo:hover { background: var(--mf-viola-blu); }
 .gal-aperta__tondo:focus-visible { outline: 3px solid var(--mf-bianco); outline-offset: 3px; }
-.gal-aperta__corpo { display: flex; align-items: center; justify-content: center; gap: 24px; min-height: 0; padding-inline: var(--margine-laterale); }
-.gal-aperta__foto { display: flex; align-items: center; justify-content: center; flex: 0 1 80%; height: 100%; margin: 0; min-width: 0; }
-.gal-aperta__foto img { display: block; width: auto; height: auto; max-width: 100%; max-height: 80%; }
-.gal-aperta__piede { padding: 10px var(--margine-laterale) 16px; text-align: center; }
-.gal-aperta__piede p { margin: 0; font-size: 14px; }
-.gal-aperta__aiuto { display: none; }
-@media (max-width: 767px) {
+.gal-aperta__credito, .gal-aperta__aiuto { position: absolute; bottom: 12px; z-index: 2; margin: 0; padding: 4px 10px; border-radius: 999px;
+  background: rgba(18, 13, 38, .6); font-size: 13px; }
+.gal-aperta__credito { right: 12px; }
+.gal-aperta__credito:empty { display: none; }
+.gal-aperta__aiuto { left: 12px; display: none; }
+@media (max-width: 699px) {
   .gal-aperta__freccia { display: none; }
-  .gal-aperta__corpo { padding-inline: 0; }
-  .gal-aperta__foto { flex-basis: 100%; }
-  .gal-aperta__foto img { max-height: 100%; }
-  .gal-aperta__aiuto { display: block; margin-top: 6px !important; opacity: .85; }
+  .gal-aperta__aiuto { display: block; }
+  .gal-aperta__credito { bottom: 48px; }
 }
 html.accessibile .gal-aperta { background: #000; }

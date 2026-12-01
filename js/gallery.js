@@ -74,7 +74,8 @@
     /* Righe giustificate: ogni riga si riempie finché la somma dei rapporti, all'altezza voluta,
        supera la larghezza; poi la riga si scala per riempire esattamente la larghezza. */
     S.disegna = function () {
-      var W = box.clientWidth; if (!W) return;
+      var cs = getComputedStyle(box);
+      var W = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight); if (!W) return;
       var H = W < 600 ? 180 : 260;
       var attivo = document.activeElement && box.contains(document.activeElement) ? document.activeElement : null;
       var frammento = document.createDocumentFragment(), riga = [], somma = 0;
@@ -133,7 +134,8 @@
     vImg.src = G.cartella + sez.id + '/' + f[0] + '-g.jpg';
     vImg.width = f[1]; vImg.height = f[2];
     vImg.alt = lt(sez.alt);
-    vTit.textContent = lt(sez.titolo) + ' · ' + (aperta.k + 1) + ' / ' + sez.foto.length;
+    /* C71: «2026 · 5 / 478» per il festival, «Moon Lab 2026 · 5 / 360» per le altre sezioni */
+    vTit.textContent = (sez.id === 'festival' ? G.anno : lt(sez.titolo)) + ' · ' + (aperta.k + 1) + ' / ' + sez.foto.length;
     V.querySelector('.gal-aperta__credito').textContent = lt(sez.credito);
     V.querySelector('.gal-aperta__aiuto').textContent = tx('gal.scorri');
     bChiudi.setAttribute('aria-label', tx('gal.chiudi'));
@@ -166,7 +168,7 @@
   bChiudi.addEventListener('click', chiudi);
   bPrec.addEventListener('click', function () { vai(-1); });
   bSucc.addEventListener('click', function () { vai(1); });
-  V.addEventListener('click', function (e) { if (e.target === V || e.target.classList.contains('gal-aperta__corpo')) chiudi(); });
+  V.addEventListener('click', function (e) { if (e.target === V || e.target.classList.contains('gal-aperta__corpo') || e.target.classList.contains('gal-aperta__foto')) chiudi(); });
   document.addEventListener('keydown', function (e) {
     if (!aperta) return;
     if (e.key === 'Escape') { e.preventDefault(); chiudi(); }
