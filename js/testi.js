@@ -64,8 +64,6 @@ window.MOON_TESTI = {
  "home.fest.h2": {"it": "Un borgo. Un altro mondo.", "en": "One village. Another world."},
  "home.fest.testo": {"it": "Per tre giorni il borgo cambia volto. Migliaia di candele accendono vicoli, piazze e cortili, e quello che vedi comincia a somigliare a quello che immagini.", "en": "For three days the village changes its face. Thousands of candles light up alleys, squares and courtyards, and what you see starts to look like what you imagine."},
  "home.fest.b": {"it": "Entra nel Moon", "en": "Step into Moon"},
- "alt.Martino-Zattarin_MoonFestival_4ed_laboratorio": {"it": "Un laboratorio all’aperto: persone in movimento in un giardino davanti a un palazzo.", "en": "An outdoor workshop: people moving in a garden in front of a historic building."},
- "credito.Martino-Zattarin_MoonFestival_4ed_laboratorio": {"it": "© Martino Zattarin · Moon Festival, 4ª edizione", "en": "© Martino Zattarin · Moon Festival, 4th edition"},
  "home.lab.occhiello": {"it": "Moon Lab 2027", "en": "Moon Lab 2027"},
  "home.lab.h2": {"it": "Cercasi persone per costruire la Luna.", "en": "Wanted: people to build the Moon."},
  "home.lab.testo": {"it": "Una residenza gratuita per chi ha tra i 18 e i 35 anni, dal 27 agosto al 7 settembre 2027. Formazione, convivenza e lavoro condiviso per costruire il festival da dentro. Non serve saper guidare un’astronave.", "en": "A free residency for people aged 18 to 35, from 27 August to 7 September 2027. Training, living together and shared work to build the festival from the inside. No spaceship-driving skills required."},
