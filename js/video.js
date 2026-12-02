@@ -9,7 +9,9 @@
    - I comandi (pausa, play, audio) partono solo quando il player di Vimeo dice di essere pronto.
    - dnt=1: Vimeo non traccia chi guarda (niente cookie di profilazione).
    - Fuori schermo il video si ferma (batteria e dati) e riparte quando torna visibile, se non è in pausa.
-   Per cambiare video basta cambiare il numero in data-vimeo nella pagina. */
+   - Formato (C88): style="--formato: L / A" sul riquadro, preso da Vimeo; il video non si taglia mai.
+   - Sottotitoli (C88): con data-sottotitoli sul riquadro Vimeo mostra la traccia nella lingua della pagina (texttrack).
+   Per cambiare video si cambia il link nella slide «01 Home · 02 · Video d'apertura» e si lancia /aggiorna-testi. */
 (function () {
   var box = document.querySelector('.video[data-vimeo]');
   if (!box) return;
@@ -68,7 +70,8 @@
     if (f) return;
     f = document.createElement('iframe');
     f.src = 'https://player.vimeo.com/video/' + id + '?autoplay=' + (subito || !ridotto ? 1 : 0) +
-            '&muted=1&loop=1&controls=0&title=0&byline=0&portrait=0&playsinline=1&dnt=1&autopause=0';
+            '&muted=1&loop=1&controls=0&title=0&byline=0&portrait=0&playsinline=1&dnt=1&autopause=0' +
+            (box.hasAttribute('data-sottotitoli') ? '&texttrack=' + L() : '');
     f.setAttribute('allow', 'autoplay; fullscreen; picture-in-picture');
     f.setAttribute('tabindex', '-1');           // il video non ha comandi propri: si usano i bottoni
     f.className = 'video__iframe';
