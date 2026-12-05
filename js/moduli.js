@@ -21,7 +21,10 @@
    - Una domanda nascosta nasconde anche quelle che dipendono da lei.
    - Nessuna candidatura persa (C94, 05/12/2026): foto solo JPEG e PNG controllate già qui; lunghezze massime
      uguali a quelle dello script; codice d'invio (idInvio) uguale nei tentativi, così lo script non scrive due
-     volte; «Grazie» solo se lo script risponde ok, altrimenti il motivo (codice) e la bozza resta. */
+     volte; «Grazie» solo se lo script risponde ok, altrimenti il motivo (codice) e la bozza resta.
+   - Bozze più leggere (C119, prova di sicurezza C91, 05/12/2026): la bozza scade dopo 7 giorni e non tiene mai
+     codice fiscale, pausa di cura e risposte su salute, allergie e accessibilità (stesso elenco dello script:
+     ALLERGIE_ID e SALUTE_ID in moduli-moon.gs). Restano in memoria solo finché la pagina è aperta. */
 (function () {
   var MAX_FILE = 10 * 1024 * 1024, MAX_TOTALE = 25 * 1024 * 1024;
   var root = document.getElementById('modulo');
@@ -37,7 +40,7 @@
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
 
   var UI = {
-    it: { obbl: 'obbligatoria', nota: 'Le domande con * sono obbligatorie. La bozza resta salvata solo su questo dispositivo finché non invii o premi «Svuota il modulo».',
+    it: { obbl: 'obbligatoria', nota: 'Le domande con * sono obbligatorie. La bozza resta salvata solo su questo dispositivo, per 7 giorni, finché non invii o premi «Svuota il modulo». Codice fiscale e risposte su salute, allergie e accessibilità non si salvano: se chiudi la pagina, vanno scritte di nuovo.',
       altro: 'Altro', altroQuale: 'Specifica', caratteri: function (n, m) { return n + ' di ' + m + ' caratteri'; },
       scegliFile: 'Scegli i file', scegliUno: 'Scegli il file', togli: 'Togli', nessunFile: 'Nessun file scelto.',
       invia: 'Invia la candidatura', inviaBreve: 'Invia', svuota: 'Svuota il modulo', confermaSvuota: 'Sicur*? Tocca di nuovo per svuotare.',
@@ -71,7 +74,7 @@
       labVuoti: 'Il programma dei laboratori 2027 non è ancora pubblicato: le iscrizioni apriranno ad agosto.',
       labEsempio: 'Anteprima: i laboratori qui sotto sono quelli del programma {anno}, solo per provare il modulo.',
       prima: 'Prima scegli il laboratorio.' },
-    en: { obbl: 'required', nota: 'Questions marked * are required. Your draft is saved only on this device until you send it or press “Clear the form”.',
+    en: { obbl: 'required', nota: 'Questions marked * are required. Your draft is saved only on this device, for 7 days, until you send it or press “Clear the form”. Your tax code and answers about health, allergies and accessibility are not saved: if you close the page, you will need to fill them in again.',
       altro: 'Other', altroQuale: 'Please specify', caratteri: function (n, m) { return n + ' of ' + m + ' characters'; },
       scegliFile: 'Choose files', scegliUno: 'Choose file', togli: 'Remove', nessunFile: 'No file chosen.',
       invia: 'Send your application', inviaBreve: 'Send', svuota: 'Clear the form', confermaSvuota: 'Sure? Tap again to clear.',
@@ -165,15 +168,36 @@
     return (CAPDATI.c[cap] || []).map(function (i) { return CAPDATI.n[i]; });
   }
 
+  /* ---------- bozza (C119): mai le risposte sensibili, scadenza dopo 7 giorni ---------- */
+  var BOZZA_MS = 7 * 24 * 60 * 60 * 1000;
+  var NON_SALVARE = { 'moon-lab': ['bisogni'], 'moon-walk': ['camminare'], 'iscrizione-laboratori': ['accessibilita'],
+                      'registrazione': ['esigenze', 'aspetti', 'accoglienza', 'info_pratiche'] };
+  function sensibile(id) {
+    return id === 'codice_fiscale' || id === 'pausa_cura' || /^(allergie(_si|_persone|_gravita|_\d+)?|gravita_\d+)$/.test(id) ||
+      (NON_SALVARE[ID] || []).indexOf(id) > -1;
+  }
+
   /* ---------- stato: valori, file scelti ---------- */
-  var KEY = 'moon-modulo-' + ID, valori = {}, files = {}, errori = {}, mostraErrori = false, passo = 0, passoMax = 0;
-  try { valori = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { valori = {}; }
+  var KEY = 'moon-modulo-' + ID, valori = {}, files = {}, errori = {}, mostraErrori = false, passo = 0, passoMax = 0, bozzaDaRipulire = false;
+  try {
+    valori = JSON.parse(localStorage.getItem(KEY) || '{}') || {};
+    var salvata = Number(valori._salvata || 0);
+    if (salvata && Date.now() - salvata > BOZZA_MS) { localStorage.removeItem(KEY); localStorage.removeItem(KEY + '-passo'); valori = {}; }
+    else if (localStorage.getItem(KEY) !== null && !salvata) bozzaDaRipulire = true;    /* bozza di prima del 05/12: si riscrive senza le risposte sensibili */
+    delete valori._salvata;
+    Object.keys(valori).forEach(function (k) { if (sensibile(k)) { delete valori[k]; bozzaDaRipulire = true; } });
+  } catch (e) { valori = {}; }
   var campi = [], bloccoDi = {}; F.blocchi.forEach(function (b, i) { b.campi.forEach(function (c) { campi.push(c); bloccoDi[c.id] = i; }); });
   try { var pp = JSON.parse(localStorage.getItem(KEY + '-passo') || '{}'); passo = Math.min(pp.passo || 0, F.blocchi.length - 1); passoMax = Math.max(passo, Math.min(pp.max || 0, F.blocchi.length - 1)); } catch (e) {}
   var salvaPasso = function () { try { localStorage.setItem(KEY + '-passo', JSON.stringify({ passo: passo, max: passoMax })); } catch (e) {} };
   campi.forEach(function (c) { if (c.val && valori[c.id] == null) valori[c.id] = c.val.it; });
   campi.forEach(function (c) { if (c.tipo === 'comune') { var l = comuniDi(capDi(c)); if (l && l.length === 1) valori[c.id] = l[0]; } });
-  var salva = (function () { var t; return function () { clearTimeout(t); t = setTimeout(function () { try { localStorage.setItem(KEY, JSON.stringify(valori)); } catch (e) {} }, 400); }; })();
+  var salva = (function () { var t; return function () { clearTimeout(t); t = setTimeout(function () {
+    var bozza = { _salvata: Date.now() };
+    Object.keys(valori).forEach(function (k) { if (!sensibile(k)) bozza[k] = valori[k]; });
+    try { localStorage.setItem(KEY, JSON.stringify(bozza)); } catch (e) {}
+  }, 400); }; })();
+  if (bozzaDaRipulire) salva();
 
   /* pagine che si aprono solo con una certa risposta (16/11/2026): "se" sulla riga viola della sezione */
   function bloccoVisibile(b) { return !b || !b.se || visibile({ id: '', se: b.se }); }
