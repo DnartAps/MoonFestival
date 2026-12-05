@@ -1064,3 +1064,14 @@ html.gal-bloccata { overflow: hidden; }
   .gal-aperta__credito { bottom: 48px; }
 }
 html.accessibile .gal-aperta { background: #000; }
+
+/* ---------- Chi siamo (C105) ---------- */
+/* Fascia numeri con 6 dati: 3 per riga da 900 px in su (sotto resta il «tabellone»). */
+@media (min-width: 900px) {
+  .dati--sei { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 48px; }
+}
+/* Le persone: nome in grassetto · ruolo e frase, una persona per riga. */
+.elenco-persone { margin: 8px 0 0; padding: 0; list-style: none; font-size: var(--testo-size); line-height: var(--testo-lh); }
+.elenco-persone li { margin: 0 0 12px; }
+.elenco-persone li:last-child { margin-bottom: 0; }
+.elenco-persone strong { font-weight: 700; }
