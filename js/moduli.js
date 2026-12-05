@@ -18,7 +18,10 @@
    - Comune (13/11/2026): dopo il CAP si sceglie il comune tra quelli di quel CAP (elenco in js/comuni-cap.js,
      caricato solo nelle pagine con i moduli); se è uno solo si compila da sé; se il CAP non è nell'elenco
      si scrive a mano. I cambiamenti sono annunciati ai lettori di schermo.
-   - Una domanda nascosta nasconde anche quelle che dipendono da lei. */
+   - Una domanda nascosta nasconde anche quelle che dipendono da lei.
+   - Nessuna candidatura persa (C94, 05/12/2026): foto solo JPEG e PNG controllate già qui; lunghezze massime
+     uguali a quelle dello script; codice d'invio (idInvio) uguale nei tentativi, così lo script non scrive due
+     volte; «Grazie» solo se lo script risponde ok, altrimenti il motivo (codice) e la bozza resta. */
 (function () {
   var MAX_FILE = 10 * 1024 * 1024, MAX_TOTALE = 25 * 1024 * 1024;
   var root = document.getElementById('modulo');
@@ -44,6 +47,14 @@
       errLink: 'Controlla il link: deve cominciare con https://', errWe: 'I link di WeTransfer scadono: usa Drive, Dropbox, Vimeo o YouTube.',
       errNumero: 'Scrivi un numero.', errNumeroMin: function (m) { return 'Scrivi un numero da ' + m + ' in su.'; }, errFileGrande: function (n) { return n + ' supera i 10 MB.'; }, errFileTroppi: function (m) { return 'Al massimo ' + m + (m === 1 ? ' file.' : ' file.'); },
       errTotale: 'I file insieme superano i 25 MB: togline qualcuno o usa un link.', errAltro: 'Scrivi cosa intendi con “Altro”.',
+      errFileTipo: function (n, f) { return n + ': formato non accettato. Usa ' + f + '.'; }, o: ' o ',
+      ko: { formato: 'Un file non è in un formato accettato: per le foto usa JPEG o PNG, per i documenti PDF. Le tue risposte sono ancora qui.',
+        grande: 'Un file è troppo grande: al massimo 10 MB ciascuno e 25 MB in tutto. Le tue risposte sono ancora qui.',
+        troppiFile: 'Ci sono più file di quelli che la domanda accetta. Le tue risposte sono ancora qui.',
+        lungo: 'Una risposta è troppo lunga: accorciala e riprova. Le tue risposte sono ancora qui.',
+        manca: 'Manca una risposta obbligatoria o un file: controlla il modulo e riprova. Le tue risposte sono ancora qui.',
+        troppi: 'Hai inviato questo modulo molte volte in pochi minuti: riprova tra un quarto d’ora. Le tue risposte sono ancora qui.',
+        rete: 'La connessione si è interrotta. Le tue risposte sono ancora qui: controlla la rete e riprova.' },
       invio: 'Invio in corso, non chiudere la pagina…', okTit: 'Grazie, abbiamo ricevuto la tua candidatura.',
       okTesto: function (e) { return 'Ti scriveremo ' + (e ? 'all’indirizzo ' + e : 'via email') + '. Se non trovi la nostra risposta, controlla anche nello spam.'; },
       koTit: 'L’invio non è riuscito.', koTesto: 'Le tue risposte sono ancora qui. Riprova tra poco; se il problema continua scrivici a info@associazionednart.it.',
@@ -70,6 +81,14 @@
       errLink: 'Check the link: it must start with https://', errWe: 'WeTransfer links expire: use Drive, Dropbox, Vimeo or YouTube.',
       errNumero: 'Enter a number.', errNumeroMin: function (m) { return 'Enter a number of ' + m + ' or more.'; }, errFileGrande: function (n) { return n + ' is larger than 10 MB.'; }, errFileTroppi: function (m) { return 'Up to ' + m + (m === 1 ? ' file.' : ' files.'); },
       errTotale: 'The files together exceed 25 MB: remove some or use a link.', errAltro: 'Tell us what you mean by “Other”.',
+      errFileTipo: function (n, f) { return n + ': this format is not accepted. Use ' + f + '.'; }, o: ' or ',
+      ko: { formato: 'A file is not in an accepted format: use JPEG or PNG for photos and PDF for documents. Your answers are still here.',
+        grande: 'A file is too large: up to 10 MB each and 25 MB in total. Your answers are still here.',
+        troppiFile: 'There are more files than this question accepts. Your answers are still here.',
+        lungo: 'One answer is too long: shorten it and try again. Your answers are still here.',
+        manca: 'A required answer or file is missing: check the form and try again. Your answers are still here.',
+        troppi: 'You have sent this form many times in a few minutes: try again in a quarter of an hour. Your answers are still here.',
+        rete: 'The connection dropped. Your answers are still here: check your network and try again.' },
       invio: 'Sending, please do not close the page…', okTit: 'Thank you, we have received your application.',
       okTesto: function (e) { return 'We will write to you ' + (e ? 'at ' + e : 'by email') + '. If you cannot find our reply, check your spam folder too.'; },
       koTit: 'Sending failed.', koTesto: 'Your answers are still here. Try again shortly; if the problem continues write to info@associazionednart.it.',
@@ -182,6 +201,21 @@
   var stella = function (c) { return c.obbl ? ' <span class="mod-stella" aria-hidden="true">*</span>' : ''; };
   var inv = function (c) { return errori[c.id] && mostraErrori ? ' aria-invalid="true"' : ''; };
 
+  /* lunghezze massime uguali a quelle dello script (C94, lunghezzaMassima in moduli-moon.gs) */
+  function maxDi(c) { return c.max || c.maxlen || { testo: 300, cap: 5, email: 254, tel: 40, link: 600, data: 10, area: 4000 }[c.tipo] || 300; }
+  /* file ammessi (C94): stesso controllo dello script, sul tipo dichiarato e sull'estensione */
+  var EST = { pdf: 'application/pdf', jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png' };
+  function fileAmmesso(f, accetta) {
+    if (!accetta) return true;
+    var ok = accetta.split(',').map(function (t) { return t.trim().toLowerCase(); });
+    var est = ((/\.([a-z0-9]+)$/i.exec(f.name) || [])[1] || '').toLowerCase();
+    return ok.indexOf(String(f.type || '').toLowerCase()) !== -1 && (!EST[est] || ok.indexOf(EST[est]) !== -1);
+  }
+  function formati(accetta) {
+    var n = { 'application/pdf': 'PDF', 'image/jpeg': 'JPEG', 'image/png': 'PNG' }, l = String(accetta || '').split(',').map(function (t) { return n[t.trim()] || t.trim(); });
+    return l.length > 1 ? l.slice(0, -1).join(', ') + u().o + l[l.length - 1] : l[0];
+  }
+
   function campo(c) {
     var x = u(), id = fid(c), v = valori[c.id], req = c.obbl ? ' required aria-required="true"' : '';
     var et = esc(tx(c.et)), h = '';
@@ -192,12 +226,12 @@
         (c.auto ? ' autocomplete="' + c.auto + '"' : '') + (c.tipo === 'numero' ? ' inputmode="numeric" min="' + (c.min || 0) + '"' : '') +
         (c.tipo === 'link' ? ' placeholder="https://" inputmode="url"' : '') +
         (c.tipo === 'cap' ? ' inputmode="numeric" maxlength="5" pattern="[0-9]{5}"' : '') +
-        (c.maxlen ? ' maxlength="' + c.maxlen + '"' : '') + (c.maiuscolo ? ' autocapitalize="characters" spellcheck="false"' : '') +
+        ' maxlength="' + maxDi(c) + '"' + (c.maiuscolo ? ' autocapitalize="characters" spellcheck="false"' : '') +
         ' value="' + esc(v || '') + '" aria-describedby="' + descr(c) + '"' + req + inv(c) + '>';
     } else if (c.tipo === 'area' || (c.tipo === 'link' && c.righe)) {
       var n = (v || '').length;
       h = '<label class="mod-domanda" for="' + id + '">' + et + stella(c) + '</label>' + aiuto(c) +
-        '<textarea class="mod-input mod-area" id="' + id + '" name="' + c.id + '" rows="' + (c.righe ? 3 : 5) + '"' + (c.max ? ' maxlength="' + c.max + '"' : '') +
+        '<textarea class="mod-input mod-area" id="' + id + '" name="' + c.id + '" rows="' + (c.righe ? 3 : 5) + '" maxlength="' + maxDi(c) + '"' +
         ' aria-describedby="' + descr(c) + (c.max ? ' ' + id + '-conta' : '') + '"' + req + inv(c) + '>' + esc(v || '') + '</textarea>' +
         (c.max ? '<p class="mod-conta" id="' + id + '-conta" aria-live="polite">' + esc(x.caratteri(n, c.max)) + '</p>' : '');
     } else if (c.tipo === 'scelta' || c.tipo === 'scelte') {
@@ -363,7 +397,7 @@
         var l = files[c.id] || [];
         if (c.obbl && !l.length) errori[c.id] = x.errVuoto;
         if (l.length > (c.multipli || 1)) errori[c.id] = x.errFileTroppi(c.multipli || 1);
-        l.forEach(function (f) { tot += f.size; if (f.size > MAX_FILE) errori[c.id] = x.errFileGrande(f.name); });
+        l.forEach(function (f) { tot += f.size; if (f.size > MAX_FILE) errori[c.id] = x.errFileGrande(f.name); else if (!fileAmmesso(f, c.accetta)) errori[c.id] = x.errFileTipo(f.name, formati(c.accetta)); });
         return;
       }
       if (c.obbl && vuoto) { errori[c.id] = c.tipo === 'consenso' ? x.errConsenso : c.tipo === 'scelte' ? x.errScelta : c.tipo === 'comune' ? (comuniDi(capDi(c)) === null ? x.comunePrima : x.errComune) : x.errVuoto; return; }
@@ -452,6 +486,7 @@
     box.innerHTML = '<p class="mod-esito__titolo">' + esc(titolo) + '</p><p>' + esc(testo) + '</p>' + (extra || '');
     return box;
   }
+  var idInvio = '';
   function invia(e) {
     e.preventDefault();
     var x = u();
@@ -467,7 +502,9 @@
     mostraRiepilogo(chiavi);
     var stato = document.getElementById('mod-stato'), bott = root.querySelector('.mod-invia');
     /* anno e scadenza li decide lo script (Cabina C6, D12): qui solo se l'invio arriva dall'anteprima ?periodo= */
-    var payload = { modulo: ID, genere: F.genere || 'call', anteprima: !!window.MOON_PERIODO_FORZATO, titolo: F.titolo.it, lingua: L(), pagina: location.href.split('?')[0], campi: righePerFoglio(), file: [] };
+    /* codice d'invio (C94): resta lo stesso se si riprova dopo un errore, così lo script non scrive due volte */
+    if (!idInvio) idInvio = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 12);
+    var payload = { modulo: ID, genere: F.genere || 'call', anteprima: !!window.MOON_PERIODO_FORZATO, titolo: F.titolo.it, lingua: L(), pagina: location.href.split('?')[0], idInvio: idInvio, sito2: document.getElementById('m-sito2').value, campi: righePerFoglio(), file: [] };
     var daLeggere = [];
     campi.forEach(function (c) { if (c.tipo === 'file' && visibile(c)) (files[c.id] || []).forEach(function (f) { daLeggere.push(leggiFile(f).then(function (o) { o.campo = c.id; o.etichetta = c.et.it; payload.file.push(o); })); }); });
     if (!CONF.url) {
@@ -481,14 +518,17 @@
     Promise.all(daLeggere).then(function () {
       return fetch(CONF.url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) });
     }).then(function (r) { return r.json(); }).then(function (r) {
-      if (!r || !r.ok) throw new Error((r && r.errore) || 'errore');
+      if (!r || !r.ok) { var er = new Error((r && r.errore) || 'errore'); er.codice = (r && r.codice) || ''; throw er; }
+      idInvio = '';
       try { localStorage.removeItem(KEY); localStorage.removeItem(KEY + '-passo'); } catch (z) {}
       var b = esito(testo('okTit'), x.okTesto(valori.email), '', true);
       root.innerHTML = ''; root.appendChild(b); b.focus();
       window.scrollTo({ top: root.getBoundingClientRect().top + window.scrollY - 120 });
-    }).catch(function () {
+    }).catch(function (err) {
       bott.disabled = false; stato.textContent = '';
-      var b = esito(x.koTit, x.koTesto, '', false);
+      /* C94: il motivo del rifiuto, se lo script lo dice; senza risposta (rete) un messaggio sulla connessione */
+      var cod = err && err.codice, testoKo = cod === 'chiuso' ? x.chiuso : (x.ko[cod] || (err instanceof TypeError ? x.ko.rete : x.koTesto));
+      var b = esito(x.koTit, testoKo, '', false);
       var box = document.getElementById('mod-riepilogo'); box.innerHTML = ''; box.appendChild(b); b.focus(); b.scrollIntoView({ block: 'start' });
     });
   }
@@ -503,6 +543,7 @@
       files[el.name] = lista; el.value = '';
       var c = campi.filter(function (k) { return k.id === el.name; })[0];
       if (mostraErrori) controlla(passo);
+      else if (lista.some(function (f) { return !fileAmmesso(f, c.accetta); })) { controlla(passo); Object.keys(errori).forEach(function (k) { if (k !== c.id) delete errori[k]; }); mostraErrori = true; }
       var w = root.querySelector('[data-campo="' + c.id + '"]'); var nuovo = document.createElement('div'); nuovo.innerHTML = campo(c);
       w.replaceWith(nuovo.firstChild);
       document.getElementById(fid(c)).focus();

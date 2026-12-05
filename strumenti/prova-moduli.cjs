@@ -3,8 +3,8 @@
    Apre il sito vero in Chrome, compila i 10 moduli in italiano e in inglese con dati finti «PROVA C72»
    e li invia. Ogni invio usa un indirizzo diverso (nome+prova1@…, +prova2, …): le mail arrivano
    tutte nella stessa casella e non scatta il limite di 5 invii dalla stessa email.
-   Prova anche tre errori sul modulo artisti: domanda obbligatoria vuota, file sopra i 10 MB,
-   privacy non spuntata (il modulo deve fermarsi e dire cosa manca).
+   Prova anche quattro errori sul modulo artisti: domanda obbligatoria vuota, file sopra i 10 MB,
+   foto HEIC (C94: si accettano solo JPEG e PNG), privacy non spuntata (il modulo deve fermarsi e dire cosa manca).
 
    Uso:
      node strumenti/prova-moduli.cjs <email>                 prova a secco: compila tutto ma NON invia
@@ -15,6 +15,8 @@
      --moduli a,b,…         solo questi moduli (es. artisti,adotta)
      --lingue it,en         di base tutte e due
      --vedi                 apre Chrome visibile invece che nascosto
+       --insieme <n>          invece della prova normale manda n invii nello stesso momento al primo modulo di
+                            --moduli (di base cantina, che ha le foto): tutti devono essere salvati (C94)
      --axe                  controlla ogni passo con axe (WCAG 2.2 AA; serve .claude/axe.min.js) e scrive
                             nel rapporto i passi visti e gli id delle risposte inviate (C84)
    Serve playwright-core (in .claude/node, fuori da git) e Google Chrome installato.
@@ -40,7 +42,8 @@ if (!email) { console.error('Scrivi l’email di base, es. node strumenti/prova-
 const opz = n => { const i = arg.indexOf('--' + n); return i > -1 ? arg[i + 1] : null; };
 const INVIA = arg.includes('--invia');
 const SITO = (opz('sito') || 'https://dnartaps.github.io/MoonFestival/').replace(/\/?$/, '/');
-const MODULI = (opz('moduli') || Object.keys(PAGINE).join(',')).split(',');
+const INSIEME = Number(opz('insieme')) || 0;
+const MODULI = (opz('moduli') || (INSIEME ? 'cantina' : Object.keys(PAGINE).join(','))).split(',');
 const LINGUE = (opz('lingue') || 'it,en').split(',');
 const AXE = arg.includes('--axe') ? fs.readFileSync(path.join(__dirname, '..', '.claude', 'axe.min.js'), 'utf8') : null;
 async function controllaAxe(page, r) {
@@ -64,7 +67,8 @@ const JPG = Buffer.from('/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAP/////////////////////
 const PDF = Buffer.from('%PDF-1.1\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj\n3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 200 200]>>endobj\ntrailer<</Root 1 0 R>>\n%%EOF\n');
 const fileFinto = (nome, dati) => { const p = path.join(cartellaFile, nome); fs.writeFileSync(p, dati); return p; };
 const FILE = { jpg: fileFinto('PROVA-C72-foto.jpg', JPG), pdf: fileFinto('PROVA-C72-dossier.pdf', PDF),
-  grande: fileFinto('PROVA-C72-troppo-grande.pdf', Buffer.alloc(11 * 1024 * 1024, 32)) };
+  grande: fileFinto('PROVA-C72-troppo-grande.pdf', Buffer.alloc(11 * 1024 * 1024, 32)),
+  heic: fileFinto('PROVA-C94-foto.heic', Buffer.from('000000186674797068656963000000006d696631686569630000', 'hex')) };
 
 /* ---------- valori finti ---------- */
 const TESTI = { codice_fiscale: 'PRVPRV90E10L219X', luogo_nascita: 'Torino', indirizzo: 'Via di prova 1', citta_estero: 'Prova, Francia' };
@@ -153,6 +157,17 @@ async function prova(browser, modulo, lingua, conErrori) {
           await page.waitForTimeout(200);
         }
       }
+      if (conErrori && !r.note.some(n => n.startsWith('foto HEIC'))) {   /* 3) foto HEIC: va rifiutata subito (C94) */
+        const f = (await page.evaluate(LEGGI)).find(d => d.tipo === 'file' && /image\/jpeg/.test(d.accetta));
+        if (f) {
+          await page.setInputFiles(q(f.id), FILE.heic); await page.waitForTimeout(200);
+          const msg = await page.$eval('[data-campo="' + f.nome + '"] .mod-errore', p => p.hidden ? '' : p.textContent).catch(() => '');
+          r.note.push('foto HEIC: ' + (/JPEG/.test(msg) ? 'fermata («' + msg + '»)' : 'NON FERMATA'));
+          const n = await page.$$eval('[data-togli="' + f.nome + '"]', l => l.length);
+          if (n > 1) await page.click('[data-togli="' + f.nome + '"][data-i="' + (n - 1) + '"]');
+          await page.waitForTimeout(200);
+        }
+      }
       if (await page.$('.mod-invia')) break;
       await page.click('#mod-avanti'); await page.waitForTimeout(250);
       const e = await errori(page); if (e.length) { r.esito = 'FERMO a un passo: ' + e.join(' | '); return r; }
@@ -181,7 +196,14 @@ async function prova(browser, modulo, lingua, conErrori) {
   const browser = await chromium.launch({ channel: 'chrome', headless: !arg.includes('--vedi') });
   console.log((INVIA ? 'INVIO VERO' : 'Prova a secco (niente inviato)') + ' · ' + SITO + ' · ' + new Date().toLocaleString('it-IT'));
   const risultati = [];
-  for (const m of MODULI) for (const l of LINGUE) {
+  if (INSIEME) {   /* C94: n invii nello stesso momento allo stesso modulo */
+    const m = MODULI[0], t0 = Date.now();
+    console.log(INSIEME + ' invii insieme a «' + m + '»…');
+    const tutti = await Promise.all(Array.from({ length: INSIEME }, () => prova(browser, m, LINGUE[0], false)));
+    tutti.forEach(r => { risultati.push(r); console.log([r.esito === 'inviato' ? 'OK ' : 'NO ', m, r.email, r.esito].join('  ')); });
+    console.log('Tempo totale: ' + Math.round((Date.now() - t0) / 1000) + ' s');
+  }
+  else for (const m of MODULI) for (const l of LINGUE) {
     if (!PAGINE[m]) { console.log('Modulo sconosciuto: ' + m); continue; }
     const r = await prova(browser, m, l, m === 'artisti' && l === LINGUE[0]);
     risultati.push(r);
