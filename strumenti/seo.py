@@ -36,8 +36,8 @@ IMMAGINI_SEZIONE = {
                                "registrazione.html", "iscrizione-laboratori.html")},
     "programma.html": ("assets/img/condivisione/Stefano-Druetta_MoonFestival_3ed_performer-viola_condivisione.jpg",
                        "alt.Stefano-Druetta_MoonFestival_3ed_performer-viola"),
-    "call-moon-lab.html": ("assets/img/condivisione/DA-CONFERMARE_MoonFestival_giovani-tavolo_condivisione.jpg",
-                           "alt.DA-CONFERMARE_MoonFestival_giovani-tavolo"),
+    "call-moon-lab.html": ("assets/img/condivisione/Moon-Lab_MoonFestival_5ed_giovani-tavolo_condivisione.jpg",
+                           "alt.Moon-Lab_MoonFestival_5ed_giovani-tavolo"),
 }
 MAI_INDICIZZARE = {"cerca.html"}     # pagine di servizio: sempre noindex, fuori dalla sitemap
 
