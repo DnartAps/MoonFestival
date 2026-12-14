@@ -842,11 +842,11 @@ html.accessibile .tile:hover, html.accessibile .tile:focus-visible { color: var(
   background: var(--c); color: var(--t); font-weight: 600;
 }
 /* C77 (01/12): colori per voce con data-interno, che resta uguale anche con ?lang=en (l'href no) */
-.menu a[data-interno="programma.html"][aria-current] { --c: var(--mf-giallo); --t: var(--mf-viola-blu); }
-.menu a[data-interno="open-call.html"][aria-current],
-.menu a[data-interno="sostieni.html"][aria-current] { --c: var(--mf-arancio); --t: var(--mf-viola-profondo); }
-.menu a[data-interno="info-utili.html"][aria-current] { --c: var(--mf-blu); --t: var(--mf-viola-profondo); }
-.menu a[data-interno="sostenibilita.html"][aria-current] { --c: var(--mf-verde); --t: var(--mf-viola-profondo); }
+.menu a[data-interno="programma"][aria-current] { --c: var(--mf-giallo); --t: var(--mf-viola-blu); }
+.menu a[data-interno="call"][aria-current],
+.menu a[data-interno="sostieni"][aria-current] { --c: var(--mf-arancio); --t: var(--mf-viola-profondo); }
+.menu a[data-interno="info"][aria-current] { --c: var(--mf-blu); --t: var(--mf-viola-profondo); }
+.menu a[data-interno="sostenibilita"][aria-current] { --c: var(--mf-verde); --t: var(--mf-viola-profondo); }
 .menu a[aria-current]:hover { text-decoration: none !important; }
 /* Sulle altre voci, col mouse: sottolineatura più spessa e un po' più distante dal testo */
 @media (hover: hover) {

@@ -31,7 +31,7 @@ IMMAGINE_W, IMMAGINE_H = 1200, 630
 _OPEN_CALL = ("assets/img/condivisione/Stefano-Druetta_MoonFestival_3ed_piazza_condivisione.jpg",
               "alt.Stefano-Druetta_MoonFestival_3ed_piazza")
 IMMAGINI_SEZIONE = {
-    **{p: _OPEN_CALL for p in ("open-call.html", "call-artisti.html", "call-installazioni.html", "call-laboratori.html",
+    **{p: _OPEN_CALL for p in ("call.html", "call-artisti.html", "call-installazioni.html", "call-laboratori.html",
                                "call-volontari.html", "call-cantina.html", "call-adotta.html", "moon-walk.html",
                                "registrazione.html", "iscrizione-laboratori.html")},
     "programma.html": ("assets/img/condivisione/Stefano-Druetta_MoonFestival_3ed_performer-viola_condivisione.jpg",
@@ -40,6 +40,8 @@ IMMAGINI_SEZIONE = {
                            "alt.Moon-Lab_MoonFestival_5ed_giovani-tavolo"),
 }
 MAI_INDICIZZARE = {"cerca.html"}     # pagine di servizio: sempre noindex, fuori dalla sitemap
+# C128 · vecchi indirizzi delle pagine rinominate: pagine di rinvio scritte da questo script
+RINVII = {"il-festival.html": "festival", "open-call.html": "call", "info-utili.html": "info"}
 
 # Edizione in corso (dati confermati: documento "contenuti", 2.)
 FESTIVAL = {
@@ -74,7 +76,8 @@ def leggi_testi():
 
 
 def url_pagina(nome_file):
-    return BASE if nome_file == "index.html" else BASE + nome_file
+    """C128: indirizzi senza .html (GitHub Pages apre /festival dal file festival.html)."""
+    return BASE if nome_file == "index.html" else BASE + nome_file[:-len(".html")]
 
 
 def e(testo):
@@ -190,10 +193,39 @@ def scrivi_sitemap(pagine):
         f.write("User-agent: *\nAllow: /\nDisallow: /strumenti/\n\nSitemap: " + BASE + "sitemap.xml\n")
 
 
+def scrivi_rinvii():
+    """C128: i vecchi indirizzi con .html delle pagine rinominate portano alla pagina nuova,
+    con lingua, anteprima e #ancora (es. info-utili.html?lang=en#orari → info?lang=en#orari)."""
+    for vecchio, nuovo in RINVII.items():
+        url = BASE + nuovo
+        pagina = f"""<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<!-- Rinvio scritto da strumenti/seo.py (C128): non modificare a mano -->
+<title>Moon Festival</title>
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="{url}">
+<meta http-equiv="refresh" content="0; url={nuovo}">
+<script>location.replace('{nuovo}' + location.search + location.hash);</script>
+</head>
+<body>
+<p>La pagina è stata spostata: <a href="{nuovo}">{url}</a>.</p>
+<p lang="en">This page has moved: <a href="{nuovo}">{url}</a>.</p>
+</body>
+</html>
+"""
+        with open(os.path.join(CARTELLA, vecchio), "w", encoding="utf-8") as f:
+            f.write(pagina)
+
+
 def main():
     testi = leggi_testi()
+    scrivi_rinvii()
     fatte, errori = [], []
     for percorso in sorted(glob.glob(os.path.join(CARTELLA, "*.html"))):
+        if os.path.basename(percorso) in RINVII:
+            continue
         nome, errore = aggiorna_pagina(percorso, testi)
         (errori.append(errore) if errore else fatte.append(nome))
     pagine = ["index.html"] + [p for p in fatte if p != "index.html" and p not in MAI_INDICIZZARE]

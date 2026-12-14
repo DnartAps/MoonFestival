@@ -4,7 +4,7 @@
      La scelta resta memorizzata; ?lang=en nell'indirizzo apre direttamente l'inglese.
    - Versione accessibile: bianco e nero, memorizzata.
    - Menu mobile: apre e chiude il menu sotto i 960 px (Esc per chiudere).
-   - Ricerca: il form dell'header porta a cerca.html (js/ricerca.js); le ancore dentro una tendina la aprono.
+   - Ricerca: il form dell'header porta a cerca (js/ricerca.js); le ancore dentro una tendina la aprono.
    - Periodi: base / prima / durante, in base alle date di js/periodi.js. */
 (function () {
   var TESTI = window.MOON_TESTI || {};
@@ -169,7 +169,7 @@
       c.addEventListener('click', function () { applicaAccessibile(c.getAttribute('aria-pressed') !== 'true'); });
     });
 
-    /* Ricerca (C39): il form dell'header porta a cerca.html?q=…
+    /* Ricerca (C39): il form dell'header porta a cerca?q=…
        Con il campo vuoto il bottone apre il campo e ci mette il focus, senza inviare. */
     document.querySelectorAll('.cerca').forEach(function (form) {
       var bottone = form.querySelector('button'), campo = form.querySelector('input');

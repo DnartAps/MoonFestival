@@ -1,5 +1,5 @@
 /* Moon Festival · ricerca nel sito (Cabina C39, ambito: Simone, funzioni)
-   Pagina cerca.html?q=parole. L'indice è in js/ricerca-indice.js, generato da strumenti/ricerca.py
+   Pagina cerca?q=parole. L'indice è in js/ricerca-indice.js, generato da strumenti/ricerca.py
    (testi di tutte le pagine e schede del Programma, IT e EN).
    - Tutte le parole devono comparire (titolo, pagina o testo); maiuscole e accenti non contano.
    - Rispetta i periodi (data-periodi) e le pagine di approfondimento spente.
@@ -35,8 +35,8 @@
   }
   function visibile(v) {
     var A = window.MOON_APPROFONDIMENTI || {};
-    if (A[v.p.replace('.html', '')] === false) return false;
-    if (v.p === 'iscrizione-laboratori.html' && window.MOON_ISCRIZIONE_LABORATORI === false) return false;   /* C58 */
+    if (A[v.p] === false) return false;
+    if (v.p === 'iscrizione-laboratori' && window.MOON_ISCRIZIONE_LABORATORI === false) return false;   /* C58 */
     if (!v.per) return true;
     var stato = window.MOON_STATO || 'base';
     return stato === 'tutto' || v.per.split(/\s+/).indexOf(stato) !== -1;

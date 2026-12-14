@@ -139,7 +139,7 @@ def fila_anni(anno_corrente):
     for a in ANNI:
         if os.path.exists(os.path.join(CARTELLA, "js", f"gallery-{a}.js")):
             cur = ' aria-current="page"' if a == anno_corrente else ""
-            voci.append(f'<li><a href="gallery-{a}.html" data-interno="gallery-{a}.html"{cur}>{a}</a></li>')
+            voci.append(f'<li><a href="gallery-{a}" data-interno="gallery-{a}"{cur}>{a}</a></li>')
         else:
             voci.append(f'<li><span aria-disabled="true">{a}<span class="sr">: <span data-t="gal.vuoto">foto non ancora disponibili</span></span></span></li>')
     return ('<nav class="gal-anni" aria-label="Gallery degli altri anni" data-t-aria="gal.anni"><ul>'
@@ -149,8 +149,8 @@ def fila_anni(anno_corrente):
 def pagina(anno, dati):
     base = open(os.path.join(CARTELLA, "edizioni.html"), encoding="utf-8").read()
     s = base.replace("titolo.edizioni", f"titolo.gallery-{anno}")
-    s = s.replace('href="edizioni.html" data-interno="edizioni.html" aria-current="page"',
-                  'href="edizioni.html" data-interno="edizioni.html" aria-current="location"')
+    s = s.replace('href="edizioni" data-interno="edizioni" aria-current="page"',
+                  'href="edizioni" data-interno="edizioni" aria-current="location"')
     tot = sum(len(z["foto"]) for z in dati["sezioni"])
     piu = len(dati["sezioni"]) > 1
     sez_html = []
@@ -174,8 +174,8 @@ def pagina(anno, dati):
         '<main id="contenuto">\n'
         '<section class="sfondo-viola"><div class="contenitore hero-pagina__inner">'
         '<nav class="percorso" aria-label="Percorso" data-t-aria="gen.percorso"><p>'
-        '<a href="index.html" data-interno="index.html" data-t="gen.home.breve">Home</a> <span aria-hidden="true">/</span> '
-        '<a href="edizioni.html" data-interno="edizioni.html" data-t="area.edizioni">Edizioni</a> <span aria-hidden="true">/</span> '
+        '<a href="./" data-interno="./" data-t="gen.home.breve">Home</a> <span aria-hidden="true">/</span> '
+        '<a href="edizioni" data-interno="edizioni" data-t="area.edizioni">Edizioni</a> <span aria-hidden="true">/</span> '
         f'<span aria-current="page">Gallery {anno}</span></p></nav>'
         f'<p class="occhiello" data-t="gal.{anno}.o">Gallery · {ordinale(EDIZIONE[anno], "it")} edizione</p>'
         f'<h1 class="h1" data-t="gal.{anno}.h1">{tit}</h1>'

@@ -13,8 +13,8 @@
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var t = function (it, en) { return { it: it, en: en }; };
 
-  var PRIVACY = t('Ho letto l’<a href="privacy.html">informativa privacy</a> e acconsento al trattamento dei miei dati per ricevere una risposta.',
-                  'I have read the <a href="privacy.html">privacy notice</a> and agree to my data being processed so you can reply.');
+  var PRIVACY = t('Ho letto l’<a href="privacy">informativa privacy</a> e acconsento al trattamento dei miei dati per ricevere una risposta.',
+                  'I have read the <a href="privacy">privacy notice</a> and agree to my data being processed so you can reply.');
   var MODULI = {
     scrivici: {
       titolo: t('Scrivici', 'Write to us'),

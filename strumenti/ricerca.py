@@ -4,7 +4,7 @@
 Legge tutte le pagine *.html e js/testi.js (IT e EN) e scrive js/ricerca-indice.js:
 una voce per ogni sezione con un id (<section id>, <details id>), con titolo e testo
 nelle due lingue, più una voce per ogni scheda del Programma (js/programma-dati.js).
-La pagina cerca.html usa questo indice (js/ricerca.js).
+La pagina cerca usa questo indice (js/ricerca.js).
 
 Uso, dalla cartella del sito, dopo ogni modifica ai testi:
     python3 strumenti/ricerca.py
@@ -16,7 +16,7 @@ import re
 from html.parser import HTMLParser
 
 CARTELLA = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ESCLUSE = {"cerca.html"}
+ESCLUSE = {"cerca.html", "il-festival.html", "open-call.html", "info-utili.html"}  # C128: le ultime tre sono rinvii
 # contenitori che diventano una voce della ricerca
 CONTENITORI = {"section", "details"}
 # parti della pagina che non si indicizzano (menu, sottomenu, percorso, moduli)
@@ -125,7 +125,7 @@ def indice_pagine(testi):
             if not (tit or testo["it"]):
                 continue
             voce = {
-                "p": nome, "a": v["id"],
+                "p": "./" if nome == "index.html" else nome[:-5], "a": v["id"],  # C128: indirizzi senza .html
                 "pt": {l: pulisci(pag.get(l, "")).rstrip(".") for l in ("it", "en")},
                 "t": {l: pulisci(tit.get(l, "")) for l in ("it", "en")},
                 "x": testo,
@@ -150,7 +150,7 @@ def indice_programma():
             parti = [a.get("artista", ""), (a.get("genere") or {}).get(l, "")] + list((a.get("desc") or {}).get(l, []))
             return pulisci(" ".join(x for x in parti if x))
         voci.append({
-            "p": "programma.html", "a": a["id"],
+            "p": "programma", "a": a["id"],
             "pt": {"it": f"Programma {anno}", "en": f"Programme {anno}"},
             "t": {"it": a.get("titolo", ""), "en": a.get("titolo", "")},
             "x": {"it": testo("it"), "en": testo("en")},

@@ -303,7 +303,7 @@
     var tendina = function (titolo, extra, corpo) {
       return '<details class="tendina"><summary><span class="tendina__titolo">' + esc(titolo) + '</span>' + (extra ? ' <span class="tendina__extra">' + esc(extra) + '</span>' : '') + '</summary><div class="tendina__corpo">' + corpo + '</div></details>';
     };
-    var link = '<p class="scheda__link"><a href="accessibilita.html' + (lang === 'en' ? '?lang=en' : '') + '">' + esc(x.linkAcc) + '</a> · <a href="info-utili.html' + (lang === 'en' ? '?lang=en' : '') + '">' + esc(x.linkInfo) + '</a></p>';
+    var link = '<p class="scheda__link"><a href="accessibilita' + (lang === 'en' ? '?lang=en' : '') + '">' + esc(x.linkAcc) + '</a> · <a href="info' + (lang === 'en' ? '?lang=en' : '') + '">' + esc(x.linkInfo) + '</a></p>';
     var alert = a.alert.length
       ? tendina(x.alertTit, String(a.alert.length), '<ul class="scheda__alert">' + a.alert.map(function (z) { return '<li>' + esc(tx(z)) + '</li>'; }).join('') + '</ul>' + link)
       : '<div class="tendina tendina--vuota"><p><span class="tendina__titolo">' + esc(x.alertTit) + '</span> <span class="tendina__extra">' + esc(x.nessunAlert) + '</span></p></div>';
