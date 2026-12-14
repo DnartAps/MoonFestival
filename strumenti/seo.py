@@ -84,11 +84,27 @@ def e(testo):
     return html.escape(testo, quote=True)
 
 
-def blocco(nome_file, chiave, titolo, descr, alt):
+def favicon(radice):
+    """C48 · favicon (sito-funzioni 28): percorsi relativi, così funzionano su GitHub Pages
+    (/MoonFestival/) e su moonfestival.it. radice = "" per le pagine nella cartella del sito,
+    "../" per quelle in una sottocartella come /en/ (C103)."""
+    return [f'<link rel="icon" href="{radice}favicon.ico" sizes="32x32">',
+            f'<link rel="icon" href="{radice}favicon.svg" type="image/svg+xml">',
+            f'<link rel="apple-touch-icon" href="{radice}apple-touch-icon.png">',
+            f'<link rel="manifest" href="{radice}site.webmanifest">']
+
+
+def radice_di(percorso):
+    """Quante cartelle sotto la cartella del sito sta la pagina: "" oppure "../" (o "../../")."""
+    cartella = os.path.relpath(os.path.dirname(os.path.abspath(percorso)), CARTELLA)
+    return "" if cartella == "." else "../" * (cartella.count(os.sep) + 1)
+
+
+def blocco(nome_file, chiave, titolo, descr, alt, radice=""):
     url = url_pagina(nome_file)
     img = BASE + (IMMAGINI_SEZIONE.get(nome_file) or (IMMAGINE,))[0]
     righe = [INIZIO, f"<title data-t-titolo=\"titolo.{chiave}\">{e(titolo)}</title>",
-             f"<meta name=\"description\" content=\"{e(descr)}\">"]
+             f"<meta name=\"description\" content=\"{e(descr)}\">"] + favicon(radice)
     if not INDICIZZA or nome_file in MAI_INDICIZZARE:
         righe.append('<meta name="robots" content="noindex, follow">')
     righe += [
@@ -160,7 +176,7 @@ def aggiorna_pagina(percorso, testi):
         return None, f"{nome}: mancano titolo.{chiave} o descr.{chiave} in js/testi.js"
     sez = IMMAGINI_SEZIONE.get(nome)
     alt = testi[sez[1]]["it"] if sez else testi["seo.immagine.alt"]["it"]
-    nuovo = blocco(nome, chiave, titolo, descr, alt)
+    nuovo = blocco(nome, chiave, titolo, descr, alt, radice_di(percorso))
     if INIZIO in s:
         s = re.sub(re.escape(INIZIO) + r".*?" + re.escape(FINE), lambda _: nuovo, s, flags=re.S)
     else:
