@@ -377,7 +377,7 @@
      la misura giusta dell'immagine del paese (srcset) e il fuoco si vede sempre. */
   var vista = document.querySelector('.mappa-scorri'), tela = vista && vista.querySelector('.mappa');
   var zoom = 1, ZMIN = 1, ZMAX = 4, PASSI = [1, 1.5, 2, 3, 4], RAPPORTO = (D.mappa && D.mappa.altezza / D.mappa.larghezza) || 0.4;
-  function larghezzaBase() { return Math.max(vista.clientWidth, 1320); }
+  function larghezzaBase() { return vista.clientWidth; }
   function impostaZoom(z, cx, cy) {
     if (!tela) return;
     z = Math.min(ZMAX, Math.max(ZMIN, z));

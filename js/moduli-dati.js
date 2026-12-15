@@ -40,8 +40,8 @@ window.MOON_MODULI = {
      "en": "Where"
     },
     {
-     "it": "San Raffaele Cimena Alto (TO)",
-     "en": "San Raffaele Cimena Alto (TO), Italy"
+     "it": "San Raffaele Cimena (TO)",
+     "en": "San Raffaele Cimena (TO), Italy"
     }
    ],
    [

@@ -25,7 +25,7 @@ import re
 # ---------------- Impostazioni ----------------
 BASE = "https://moonfestival.it/"   # indirizzo definitivo, con / finale
 INDICIZZA = False                    # False = noindex (sito non ancora finito)
-IMMAGINE = "assets/img/condivisione/Ilum-collettivo_MoonFestival_5ed_borgo-notte_condivisione.jpg"
+IMMAGINE = "assets/img/condivisione/llum-collettivo_MoonFestival_5ed_borgo-notte_condivisione.jpg"
 IMMAGINE_W, IMMAGINE_H = 1200, 630
 # C49 (Sarah 2): immagine di condivisione per sezione, 1200×630, con il suo testo alternativo (chiave di testi.js)
 _OPEN_CALL = ("assets/img/condivisione/Stefano-Druetta_MoonFestival_3ed_piazza_condivisione.jpg",
@@ -38,6 +38,33 @@ IMMAGINI_SEZIONE = {
                        "alt.Stefano-Druetta_MoonFestival_3ed_performer-viola"),
     "call-moon-lab.html": ("assets/img/condivisione/Moon-Lab_MoonFestival_5ed_giovani-tavolo_condivisione.jpg",
                            "alt.Moon-Lab_MoonFestival_5ed_giovani-tavolo"),
+    # Simone 15/12: ogni pagina con una sua foto usa quella (la prima foto della pagina, 1200×630)
+    "accessibilita.html": ("assets/img/condivisione/pagina-accessibilita_condivisione.jpg",
+                           "alt.llum-collettivo_MoonFestival_5ed_tramonto-colline"),
+    "chi-siamo.html": ("assets/img/condivisione/pagina-chi-siamo_condivisione.jpg",
+                       "alt.llum-collettivo_MoonFestival_5ed_valigia"),
+    "cos-e-il-moon.html": ("assets/img/condivisione/pagina-cos-e-il-moon_condivisione.jpg",
+                           "alt.Stefano-Druetta_MoonFestival_3ed_performer-viola"),
+    "festival.html": ("assets/img/condivisione/pagina-festival_condivisione.jpg",
+                      "alt.Stefano-Druetta_MoonFestival_3ed_borgo"),
+    "note-di-regia.html": ("assets/img/condivisione/pagina-note-di-regia_condivisione.jpg",
+                           "alt.Martino-Zattarin_MoonFestival_4ed_fuoco-chiesa"),
+    "partner.html": ("assets/img/condivisione/pagina-partner_condivisione.jpg",
+                     "alt.Martino-Zattarin_MoonFestival_4ed_colline-tramonto"),
+    "sostenibilita.html": ("assets/img/condivisione/pagina-sostenibilita_condivisione.jpg",
+                           "alt.MoonFestival_gruppo-luna"),
+    "sostieni.html": ("assets/img/condivisione/pagina-sostieni_condivisione.jpg",
+                      "alt.Martino-Zattarin_MoonFestival_4ed_via-striscioni"),
+    "territorio.html": ("assets/img/condivisione/pagina-territorio_condivisione.jpg",
+                        "alt.Stefano-Druetta_MoonFestival_2ed_acrobata-luna"),
+    "gallery-2023.html": ("assets/img/condivisione/pagina-gallery-2023_condivisione.jpg",
+                          "alt.condivisione.gallery-2023"),
+    "gallery-2024.html": ("assets/img/condivisione/pagina-gallery-2024_condivisione.jpg",
+                          "alt.condivisione.gallery-2024"),
+    "gallery-2025.html": ("assets/img/condivisione/pagina-gallery-2025_condivisione.jpg",
+                          "alt.condivisione.gallery-2025"),
+    "gallery-2026.html": ("assets/img/condivisione/pagina-gallery-2026_condivisione.jpg",
+                          "alt.condivisione.gallery-2026"),
 }
 MAI_INDICIZZARE = {"cerca.html"}     # pagine di servizio: sempre noindex, fuori dalla sitemap
 # C128 · vecchi indirizzi delle pagine rinominate: pagine di rinvio scritte da questo script
@@ -48,7 +75,7 @@ FESTIVAL = {
     "nome": "Moon Festival 2027",
     "inizio": "2027-09-03",
     "fine": "2027-09-05",
-    "luogo": "San Raffaele Cimena Alto",
+    "luogo": "San Raffaele Cimena",
     "comune": "San Raffaele Cimena",
     "cap": "10090",
     "provincia": "TO",

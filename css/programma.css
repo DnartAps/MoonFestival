@@ -33,12 +33,13 @@
 /* C69 · Mappa a tre livelli (Sarah 17–18): (1) il paese, immagine in 4 misure; (2) i servizi fissi,
    SVG dalle icone di Sarah; (3) i punti dell'anno, bottoni disegnati da js/programma.js con le posizioni
    in % di js/programma-dati.js. Si ingrandisce con le dita, con Ctrl + rotella o con i bottoni + e −
-   (WCAG 2.5.1). Larghezza di partenza almeno 1320 px: così ogni punto ha i suoi 24 px (WCAG 2.5.8),
-   anche 10 e T, 6 e L2. I punti crescono con la mappa (1,82% della larghezza, poco meno dell’1,93% della tavola: i punti più vicini, 6 e L2, 10 e T, distano 1,84% in orizzontale e così non si toccano). */
+   (WCAG 2.5.1). Simone 15/12: la mappa parte larga quanto lo schermo, senza scorrere; con + si ingrandisce e
+   allora si sposta. A mappa intera su telefono i punti sono piccoli (min 14 px): l'elenco sotto la mappa apre le
+   stesse schede (WCAG 2.5.8, eccezione «equivalente»). I punti crescono con la mappa (1,82% della larghezza, poco meno dell’1,93% della tavola: i punti più vicini, 6 e L2, 10 e T, distano 1,84% in orizzontale e così non si toccano). */
 .mappa-vista { position: relative; }
 .mappa-scorri { max-width: 100%; overflow: auto; touch-action: pan-x pan-y; overscroll-behavior: contain; }
 .mappa-scorri:focus-visible { outline: var(--focus-anello); }
-.mappa { position: relative; width: var(--larghezza-mappa, max(100%, 1320px)); background: #F8F8F8; container-type: inline-size; }
+.mappa { position: relative; width: var(--larghezza-mappa, 100%); background: #F8F8F8; container-type: inline-size; }
 .mappa__fondo { display: block; width: 100%; height: auto; }
 .mappa__servizi { position: absolute; inset: 0; pointer-events: none; }
 .mappa__servizi img { display: block; width: 100%; height: 100%; }
@@ -312,3 +313,8 @@ html.accessibile .riga:hover { background: #EEE; }
 html.accessibile .riga:has(.riga__apri:focus-visible) { outline-color: var(--acc-scuro, #251B4B); }
 html.accessibile .riga__pin { background: #FFF !important; color: var(--acc-scuro, #251B4B) !important; border-color: var(--acc-scuro, #251B4B) !important; }
 html.accessibile .righe, html.accessibile .riga { border-color: var(--acc-scuro, #251B4B); }
+/* Simone 15/12: su telefono la mappa intera è bassa, quindi i bottoni + e − vanno sotto la mappa e non la coprono */
+@media (max-width: 640px) {
+  .mappa__zoom { position: static; flex-direction: row; justify-content: flex-end; margin-top: 8px; }
+  .punto { width: max(14px, 1.82cqw); height: max(14px, 1.82cqw); font-size: max(8px, .8cqw); border-width: 1px; }
+}

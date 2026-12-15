@@ -277,3 +277,58 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', alternaBlocchi); else alternaBlocchi();
 })();
+
+/* Simone 15/12 (C96 punto 2, regola sito-funzioni del 14/12): due superfici che si toccano non hanno mai lo
+   stesso colore, a ogni larghezza. Per le griglie di tessere (.hub) i colori si scelgono qui, dopo aver visto
+   come la griglia si dispone: ogni tessera tiene il suo colore se può, altrimenti prende il primo colore
+   libero della tavolozza (con il suo colore di testo, coppie già controllate per il contrasto). Si rifà quando
+   cambia la larghezza. */
+(function () {
+  var TAVOLOZZA = [['#FB5607', '#251B4B'], ['#3A86FF', '#251B4B'], ['#FFBE0B', '#45328B'],
+                   ['#45328B', '#FFFFFF'], ['#ACA866', '#251B4B'], ['#FD8DA0', '#45328B']];
+  function rgb(hex) { var n = parseInt(hex.slice(1), 16); return 'rgb(' + (n >> 16) + ', ' + ((n >> 8) & 255) + ', ' + (n & 255) + ')'; }
+  function fondo(el) {
+    while (el) { var c = getComputedStyle(el).backgroundColor; if (c && c !== 'transparent' && c !== 'rgba(0, 0, 0, 0)') return c; el = el.parentElement; }
+    return '';
+  }
+  function colora() {
+    document.querySelectorAll('.hub').forEach(function (hub) {
+      var tessere = [].slice.call(hub.querySelectorAll(':scope > .tile'));
+      if (!tessere.length) return;
+      var sez = hub.closest('section') || hub, prima = sez.previousElementSibling, dopo = sez.nextElementSibling;
+      var fondoPrima = prima ? fondo(prima) : '', fondoDopo = dopo ? fondo(dopo) : '', fondoSez = fondo(sez);
+      var h = hub.getBoundingClientRect(), fatte = [];
+      tessere.forEach(function (t) {
+        if (!t.dataset.coloreOrig) t.dataset.coloreOrig = (t.style.getPropertyValue('--c') || '').trim().toUpperCase();
+        var r = t.getBoundingClientRect(), vietati = (t.dataset.evita || '').split(',').filter(Boolean).map(function (c) { return rgb(c.trim()); });
+        /* data-evita: colori su cui il disegno della tessera non si vede (es. l'albero giallo dei volontar*) */
+        if (r.top - h.top < 2 && fondoPrima) vietati.push(fondoPrima);
+        if (h.bottom - r.bottom < 2 && fondoDopo) vietati.push(fondoDopo);
+        var aDestra = false, sotto = false;
+        tessere.forEach(function (o) {
+          if (o === t) return; var q = o.getBoundingClientRect();
+          if (Math.abs(q.left - r.right) < 2 && q.top < r.bottom - 1 && q.bottom > r.top + 1) aDestra = true;
+          if (Math.abs(q.top - r.bottom) < 2 && q.left < r.right - 1 && q.right > r.left + 1) sotto = true;
+        });
+        if ((!aDestra && h.right - r.right > 2) || (!sotto && h.bottom - r.bottom > 2)) vietati.push(fondoSez);
+        fatte.forEach(function (f) {
+          var q = f.r, tocca = (Math.abs(q.right - r.left) < 2 && q.top < r.bottom - 1 && q.bottom > r.top + 1) ||
+                              (Math.abs(q.bottom - r.top) < 2 && q.left < r.right - 1 && q.right > r.left + 1);
+          if (tocca) vietati.push(f.c);
+        });
+        var scelta = null, i0 = 0;
+        TAVOLOZZA.forEach(function (p, i) { if (p[0] === t.dataset.coloreOrig) i0 = i; });
+        for (var k = 0; k < TAVOLOZZA.length && !scelta; k++) {
+          var p = TAVOLOZZA[(i0 + k) % TAVOLOZZA.length];
+          if (vietati.indexOf(rgb(p[0])) === -1) scelta = p;
+        }
+        scelta = scelta || TAVOLOZZA[i0];
+        t.style.setProperty('--c', scelta[0]); t.style.setProperty('--t', scelta[1]);
+        fatte.push({ r: r, c: rgb(scelta[0]) });
+      });
+    });
+  }
+  var attesa;
+  function avvia() { colora(); window.addEventListener('load', colora); if (document.fonts) document.fonts.ready.then(colora); window.addEventListener('resize', function () { clearTimeout(attesa); attesa = setTimeout(colora, 150); }); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', avvia); else avvia();
+})();

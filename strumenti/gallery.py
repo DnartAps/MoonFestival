@@ -11,7 +11,7 @@ Prende una cartella di foto (scaricata da Drive), le alleggerisce e prepara la p
 Salta PNG, screenshot, foto piccole (meno di 1000 px) e doppioni. Mai i file originali nel sito.
 
 Uso, dalla cartella del sito (serve Pillow: python3 -m pip install pillow):
-    python3 strumenti/gallery.py 2026 festival ~/Downloads/gallery/2026-festival --credito "Ilum collettivo"
+    python3 strumenti/gallery.py 2026 festival ~/Downloads/gallery/2026-festival --credito "llum collettivo"
     python3 strumenti/gallery.py 2026 moon-lab ~/Downloads/gallery/2026-moon-lab
     python3 strumenti/gallery.py 2024 festival ~/Downloads/gallery/2024
 Poi: python3 strumenti/seo.py && python3 strumenti/ricerca.py

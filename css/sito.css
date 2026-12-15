@@ -45,6 +45,8 @@ input:focus-visible, summary:focus-visible {
 
 /* Colori di sezione: fondo + testo (combinazioni confermate da Sarah) */
 .sfondo-viola  { background: var(--mf-viola-blu); color: var(--testo-su-viola); }
+/* Simone 15/12: il bianco (già nella tavolozza: «pagine di lettura, schede») alterna i blocchi delle pagine di un solo colore */
+.sfondo-bianco { background: var(--mf-bianco); color: var(--mf-viola-blu); }
 .sfondo-arancio{ background: var(--mf-arancio);   color: var(--testo-su-arancio); }
 .sfondo-giallo { background: var(--mf-giallo);    color: var(--testo-su-giallo); }
 .sfondo-blu    { background: var(--mf-blu);       color: var(--testo-su-blu); }
@@ -194,14 +196,15 @@ input:focus-visible, summary:focus-visible {
   .split__foto-cornice img, .video-blocco__copertina { object-position: var(--ritaglio-tel, 50% 50%); }
 }
 .credito {
-  position: absolute; top: 16px; left: 16px; padding: 8px 14px;
+  /* Simone 15/12 (C133): in basso a destra e più piccolo, così copre meno la foto */
+  position: absolute; right: 12px; bottom: 12px; padding: 5px 10px;
   background: var(--mf-viola-blu); color: #fff;
-  font-size: 14px; line-height: 1.3; letter-spacing: 0;
+  font-size: 12px; line-height: 1.3; letter-spacing: 0;
 }
 /* C110 (Simone, 04/12): da telefono il credito è più piccolo e sta più vicino all'angolo, così copre meno foto.
    Bianco su viola-blu (10.1:1): resta leggibile e sopra il contrasto WCAG 2.2 AA anche a 12 px. */
 @media (max-width: 640px) {
-  .credito { top: 8px; left: 8px; padding: 4px 8px; font-size: 12px; }
+  .credito { right: 6px; bottom: 6px; padding: 3px 6px; font-size: 11px; }
 }
 /* Il testo segue il bordo del contenitore da 1340 px anche se la foto va a filo */
 .split__testo {
@@ -1075,3 +1078,30 @@ html.accessibile .gal-aperta { background: #000; }
 .elenco-persone li { margin: 0 0 12px; }
 .elenco-persone li:last-child { margin-bottom: 0; }
 .elenco-persone strong { font-weight: 700; }
+
+/* Simone 15/12: sul computer le pagine lunghe (Info utili) avevano una colonna stretta a sinistra e metà
+   pagina vuota. Da 1100 px il titolo di ogni sezione sta a sinistra (fermo mentre scorri) e il testo a destra,
+   così la pagina usa tutta la larghezza del contenitore. Su telefono non cambia niente. */
+@media (min-width: 1100px) {
+  .pagina-lunga { max-width: none; }
+  .pagina-lunga > .blocco {
+    display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); column-gap: calc(var(--gutter) * 3);
+    align-items: start;
+  }
+  .pagina-lunga > .blocco > .h2-sezione {
+    grid-column: 1; grid-row: 1 / span 40; position: sticky; top: calc(var(--altezza-header) + 24px);
+  }
+  .pagina-lunga > .blocco > :not(.h2-sezione) { grid-column: 2; }
+}
+
+/* Simone 16/12 (chat Cabina, proposta C): da computer i blocchi foto + testo erano sbilanciati, con il testo
+   largo 600 px attaccato a un lato e un grande vuoto. Da 1100 px, su tutte le pagine: foto e colore a metà,
+   testo al centro della sua metà, colonna fino a 860 px, titolo e testo più grandi. Eccezione decisa da Simone
+   alla misura di 600 px di Sarah, solo da computer; su telefono e tablet non cambia niente. */
+@media (min-width: 1100px) {
+  .split__foto, .split__testo { flex: 1 1 0; }
+  .split__testo, .split--inverso .split__testo { justify-content: center; padding-inline: clamp(32px, 4vw, 80px); }
+  .split__colonna { max-width: min(100%, 860px); }
+  .split__testo .h2 { font-size: clamp(44px, 2.7vw, 72px); }
+  .split__testo .testo { font-size: clamp(18px, 1.15vw, 23px); max-width: 44em; }
+}
