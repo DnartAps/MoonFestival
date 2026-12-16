@@ -13,6 +13,8 @@
   if (!D) return;
   var html = document.documentElement;
   var L = function () { return html.getAttribute('lang') === 'en' ? 'en' : 'it'; };
+  /* C103: nelle pagine in en/ le foto stanno una cartella sopra (data-radice="../" su <html>) */
+  var R = html.getAttribute('data-radice') || '';
 
   var UI = {
     it: {
@@ -151,7 +153,7 @@
     return L() === 'en' ? 'Photo: ' + chi + ', ' + a.titolo : 'Foto: ' + chi + ', ' + a.titolo;
   }
   function foto(a, grande) {
-    var M = a.media, P = 'assets/img/programma/';
+    var M = a.media, P = R + 'assets/img/programma/';
     if (M && !grande) return '<span class="pfoto pfoto--' + a.cat + '" aria-hidden="true"><img class="pfoto__img" src="' + P + M.mini + '" alt="" loading="lazy"></span>';
     /* su telefono la scheda usa il ritaglio 4:3 (più corto), sul computer il post intero o la foto */
     var tel = M && M.medio ? '<source media="(max-width: 640px)" srcset="' + P + M.medio + '">' : '';
@@ -160,12 +162,12 @@
     /* Nessuna foto degli artisti ancora: segnaposto con il colore e il disegno della tipologia.
        Con le foto vere: <img> con un filtro uniforme che si toglie al passaggio del mouse. */
     return '<span class="pfoto pfoto--' + a.cat + (grande ? ' pfoto--grande' : '') + '" aria-hidden="true">' +
-      '<img src="assets/svg/elementi/ELEMENTI_MoonFestival_Sito_-' + String(DISEGNO[a.cat]).padStart(2, '0') + '.svg" alt="">' +
+      '<img src="' + R + 'assets/svg/elementi/ELEMENTI_MoonFestival_Sito_-' + String(DISEGNO[a.cat]).padStart(2, '0') + '.svg" alt="">' +
       (grande ? '<span class="pfoto__nota">' + esc(u().foto) + '</span>' : '') + '</span>';
   }
   /* immagine della scheda nella griglia: ritaglio 4:3 del post o della foto */
   function copertina(a) {
-    if (a.media && a.media.medio) return '<img class="carta__img" src="assets/img/programma/' + a.media.medio + '" alt="" width="600" height="450" loading="lazy">';
+    if (a.media && a.media.medio) return '<img class="carta__img" src="' + R + 'assets/img/programma/' + a.media.medio + '" alt="" width="600" height="450" loading="lazy">';
     return foto(a);
   }
   function quando(a) {
@@ -193,8 +195,8 @@
   }
   function rigaFoto(a) {
     var M = a.media || {};
-    if (M.disegno) return '<span class="riga__foto riga__foto--disegno" aria-hidden="true"><img src="' + M.disegno + '" alt=""></span>';
-    if (M.riga) return '<img class="riga__foto" src="assets/img/programma/' + M.riga + '" alt="" width="168" height="105" loading="lazy">';
+    if (M.disegno) return '<span class="riga__foto riga__foto--disegno" aria-hidden="true"><img src="' + R + M.disegno + '" alt=""></span>';
+    if (M.riga) return '<img class="riga__foto" src="' + R + 'assets/img/programma/' + M.riga + '" alt="" width="168" height="105" loading="lazy">';
     return '<span class="riga__foto" aria-hidden="true"></span>';
   }
   function riga(a) {
@@ -224,7 +226,7 @@
       var tipi = Object.keys(conta);
       el.conteggio.textContent = x.servConteggio(tipi.length);
       el.elenco.innerHTML = '<ul class="carte carte--servizi">' + tipi.map(function (t) {
-        return '<li class="carta carta--servizio"><span class="pfoto pfoto--servizio" aria-hidden="true"><img class="pfoto__icona" src="assets/img/servizi/' + t + '.png" alt=""></span>' +
+        return '<li class="carta carta--servizio"><span class="pfoto pfoto--servizio" aria-hidden="true"><img class="pfoto__icona" src="' + R + 'assets/img/servizi/' + t + '.png" alt=""></span>' +
           '<div class="carta__testo"><h3 class="carta__titolo">' + esc(x.serv[t]) + '</h3><p class="carta__quando">' + esc(x.servPunti(conta[t])) + '</p></div></li>';
       }).join('') + '</ul>';
       return;
@@ -303,7 +305,7 @@
     var tendina = function (titolo, extra, corpo) {
       return '<details class="tendina"><summary><span class="tendina__titolo">' + esc(titolo) + '</span>' + (extra ? ' <span class="tendina__extra">' + esc(extra) + '</span>' : '') + '</summary><div class="tendina__corpo">' + corpo + '</div></details>';
     };
-    var link = '<p class="scheda__link"><a href="accessibilita' + (lang === 'en' ? '?lang=en' : '') + '">' + esc(x.linkAcc) + '</a> · <a href="info' + (lang === 'en' ? '?lang=en' : '') + '">' + esc(x.linkInfo) + '</a></p>';
+    var link = '<p class="scheda__link"><a href="accessibilita">' + esc(x.linkAcc) + '</a> · <a href="info">' + esc(x.linkInfo) + '</a></p>';
     var alert = a.alert.length
       ? tendina(x.alertTit, String(a.alert.length), '<ul class="scheda__alert">' + a.alert.map(function (z) { return '<li>' + esc(tx(z)) + '</li>'; }).join('') + '</ul>' + link)
       : '<div class="tendina tendina--vuota"><p><span class="tendina__titolo">' + esc(x.alertTit) + '</span> <span class="tendina__extra">' + esc(x.nessunAlert) + '</span></p></div>';

@@ -1,7 +1,9 @@
 /* Moon Festival · script del sito (ambito: Simone, funzioni)
    - Lingua IT/EN: cambia tutti i testi con data-t (dizionario in js/testi.js),
      i testi alternativi (data-t-alt), le etichette (data-t-aria) e i segnaposto (data-t-ph).
-     La scelta resta memorizzata; ?lang=en nell'indirizzo apre direttamente l'inglese.
+     C103: ogni lingua ha le sue pagine (italiano nella cartella del sito, inglese in en/, scritte da
+     strumenti/inglese.py): la lingua è quella della pagina (<html lang>); il bottone IT/EN porta alla
+     stessa pagina nell'altra lingua; ?lang=en, dai link girati prima di C103, porta alla pagina in en/.
    - Versione accessibile: bianco e nero, memorizzata.
    - Menu mobile: apre e chiude il menu sotto i 960 px (Esc per chiudere).
    - Ricerca: il form dell'header porta a cerca (js/ricerca.js); le ancore dentro una tendina la aprono.
@@ -13,32 +15,18 @@
   function leggi(chiave) { try { return window.localStorage.getItem(chiave); } catch (e) { return null; } }
   function scrivi(chiave, valore) { try { window.localStorage.setItem(chiave, valore); } catch (e) { /* niente */ } }
 
-  /* ---------- Metadati (SEO) ----------
-     Il blocco nella <head> lo scrive strumenti/seo.py in italiano.
-     In inglese qui si cambiano descrizione e anteprime social (testi in js/testi.js,
-     chiavi titolo.* e descr.*). Canonical e og:url passano a ?lang=en solo se
-     l'inglese è nell'indirizzo, cioè quando la pagina è davvero la versione inglese. */
-  function applicaMetadati(lingua, pagina) {
-    function metti(selettore, valore) {
-      var el = document.querySelector(selettore); if (el && valore) el.setAttribute('content', valore);
-    }
-    var t = TESTI['titolo.' + pagina], d = TESTI['descr.' + pagina], a = TESTI['seo.immagine.alt'];
-    if (d) { metti('meta[name="description"]', d[lingua]); metti('meta[property="og:description"]', d[lingua]); }
-    if (t) metti('meta[property="og:title"]', t[lingua]);
-    if (a) metti('meta[property="og:image:alt"]', a[lingua]);
-    metti('meta[property="og:locale"]', lingua === 'en' ? 'en_GB' : 'it_IT');
-    metti('meta[property="og:locale:alternate"]', lingua === 'en' ? 'it_IT' : 'en_GB');
-    var canonical = document.querySelector('link[rel="canonical"]');
-    if (canonical) {
-      var base = canonical.getAttribute('href').split('?')[0];
-      var inglese = (new URLSearchParams(window.location.search)).get('lang') === 'en';
-      var url = inglese ? base + '?lang=en' : base;
-      canonical.setAttribute('href', url);
-      metti('meta[property="og:url"]', url);
-    }
+  /* ---------- Lingua ---------- */
+  /* Indirizzo della stessa pagina nell'altra lingua (tiene ?periodo=… e #ancora, toglie ?lang=) */
+  function indirizzoLingua(lingua) {
+    var parti = location.pathname.split('/'), nome = parti.pop();
+    if (nome === 'index.html') nome = '';
+    var cartella = parti.join('/') + '/', inEn = /\/en\/$/.test(cartella);
+    if (lingua === 'en' && !inEn) cartella += 'en/';
+    if (lingua !== 'en' && inEn) cartella = cartella.replace(/en\/$/, '');
+    var q = new URLSearchParams(location.search); q.delete('lang');
+    return cartella + nome + (q.toString() ? '?' + q.toString() : '') + location.hash;
   }
 
-  /* ---------- Lingua ---------- */
   function applicaLingua(lingua) {
     if (lingua !== 'en') lingua = 'it';
     html.setAttribute('lang', lingua);
@@ -59,18 +47,15 @@
     });
     var titolo = document.querySelector('title[data-t-titolo]');
     if (titolo) { var tt = TESTI[titolo.getAttribute('data-t-titolo')]; if (tt) document.title = tt[lingua]; }
-    if (titolo) applicaMetadati(lingua, titolo.getAttribute('data-t-titolo').replace('titolo.', ''));
     document.querySelectorAll('.lingue button').forEach(function (b) {
       b.setAttribute('aria-pressed', String(b.getAttribute('lang') === lingua));
     });
-    /* i link interni portano con sé la lingua scelta */
+    /* i link interni portano con sé l'anteprima della stagione (la lingua è nella cartella: en/) */
     document.querySelectorAll('a[data-interno]').forEach(function (a) {
       var base = a.getAttribute('data-interno'), q = [];
-      if (lingua === 'en') q.push('lang=en');
       if (window.MOON_PERIODO_FORZATO) q.push('periodo=' + window.MOON_PERIODO_FORZATO);
       a.setAttribute('href', q.length ? base.replace(/(#|$)/, '?' + q.join('&') + '$1') : base);
     });
-    scrivi('moon-lingua', lingua);
     document.dispatchEvent(new CustomEvent('moon:lingua', { detail: lingua }));
   }
 
@@ -154,16 +139,19 @@
         e.preventDefault();
         var q = new URLSearchParams(location.search); q.set('periodo', per);
         if (per === 'auto') { try { sessionStorage.removeItem('moon-periodo'); } catch (z) {} q.delete('periodo'); }
-        if (html.getAttribute('lang') === 'en') q.set('lang', 'en');
         location.assign(location.pathname + (q.toString() ? '?' + q.toString() : ''));
       });
     });
+    var linguaPagina = html.getAttribute('lang') === 'en' ? 'en' : 'it';
     var daIndirizzo = (new URLSearchParams(window.location.search)).get('lang');
-    applicaLingua(daIndirizzo || leggi('moon-lingua') || 'it');
+    if (daIndirizzo && daIndirizzo !== linguaPagina) { location.replace(indirizzoLingua(daIndirizzo)); return; }
+    applicaLingua(linguaPagina);
     applicaAccessibile(leggi('moon-accessibile') === '1');
 
     document.querySelectorAll('.lingue button').forEach(function (b) {
-      b.addEventListener('click', function () { applicaLingua(b.getAttribute('lang')); });
+      b.addEventListener('click', function () {
+        if (b.getAttribute('lang') !== linguaPagina) location.assign(indirizzoLingua(b.getAttribute('lang')));
+      });
     });
     document.querySelectorAll('[data-accessibile]').forEach(function (c) {
       c.addEventListener('click', function () { applicaAccessibile(c.getAttribute('aria-pressed') !== 'true'); });

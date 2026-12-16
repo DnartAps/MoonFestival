@@ -7,8 +7,11 @@ Scrive nella <head> di ogni pagina il blocco tra
 e rigenera sitemap.xml e robots.txt.
 
 Titoli e descrizioni NON si scrivono qui: stanno in js/testi.js
-(chiavi titolo.<pagina> e descr.<pagina>, IT e EN). In inglese li cambia
-js/sito.js quando si sceglie EN.
+(chiavi titolo.<pagina> e descr.<pagina>, IT e EN).
+
+C103: prima delle pagine inglesi lancia strumenti/inglese.py, che scrive en/<pagina>.html
+dalla pagina italiana e da js/testi.js; poi scrive anche lì il blocco, in inglese.
+Ogni lingua ha il suo indirizzo (/festival e /en/festival), il suo canonical e gli hreflang.
 
 Uso, dalla cartella del sito:
     python3 strumenti/seo.py
@@ -102,9 +105,11 @@ def leggi_testi():
     return testi
 
 
-def url_pagina(nome_file):
-    """C128: indirizzi senza .html (GitHub Pages apre /festival dal file festival.html)."""
-    return BASE if nome_file == "index.html" else BASE + nome_file[:-len(".html")]
+def url_pagina(nome_file, lingua="it"):
+    """C128: indirizzi senza .html (GitHub Pages apre /festival dal file festival.html).
+    C103: le pagine inglesi stanno in /en/ (BASE + "en/festival", Home = BASE + "en/")."""
+    base = BASE + ("en/" if lingua == "en" else "")
+    return base if nome_file == "index.html" else base + nome_file[:-len(".html")]
 
 
 def e(testo):
@@ -127,8 +132,9 @@ def radice_di(percorso):
     return "" if cartella == "." else "../" * (cartella.count(os.sep) + 1)
 
 
-def blocco(nome_file, chiave, titolo, descr, alt, radice=""):
-    url = url_pagina(nome_file)
+def blocco(nome_file, chiave, titolo, descr, alt, radice="", lingua="it"):
+    url = url_pagina(nome_file, lingua)
+    url_it, url_en = url_pagina(nome_file, "it"), url_pagina(nome_file, "en")
     img = BASE + (IMMAGINI_SEZIONE.get(nome_file) or (IMMAGINE,))[0]
     righe = [INIZIO, f"<title data-t-titolo=\"titolo.{chiave}\">{e(titolo)}</title>",
              f"<meta name=\"description\" content=\"{e(descr)}\">"] + favicon(radice)
@@ -136,16 +142,16 @@ def blocco(nome_file, chiave, titolo, descr, alt, radice=""):
         righe.append('<meta name="robots" content="noindex, follow">')
     righe += [
         f'<link rel="canonical" href="{url}">',
-        f'<link rel="alternate" hreflang="it" href="{url}">',
-        f'<link rel="alternate" hreflang="en" href="{url}?lang=en">',
-        f'<link rel="alternate" hreflang="x-default" href="{url}">',
+        f'<link rel="alternate" hreflang="it" href="{url_it}">',
+        f'<link rel="alternate" hreflang="en" href="{url_en}">',
+        f'<link rel="alternate" hreflang="x-default" href="{url_it}">',
         '<meta property="og:type" content="website">',
         '<meta property="og:site_name" content="Moon Festival">',
         f'<meta property="og:title" content="{e(titolo)}">',
         f'<meta property="og:description" content="{e(descr)}">',
         f'<meta property="og:url" content="{url}">',
-        '<meta property="og:locale" content="it_IT">',
-        '<meta property="og:locale:alternate" content="en_GB">',
+        f'<meta property="og:locale" content="{"en_GB" if lingua == "en" else "it_IT"}">',
+        f'<meta property="og:locale:alternate" content="{"it_IT" if lingua == "en" else "en_GB"}">',
         f'<meta property="og:image" content="{img}">',
         f'<meta property="og:image:width" content="{IMMAGINE_W}">',
         f'<meta property="og:image:height" content="{IMMAGINE_H}">',
@@ -191,19 +197,20 @@ def dati_strutturati(descr):
 
 def aggiorna_pagina(percorso, testi):
     nome = os.path.basename(percorso)
+    lingua = "en" if os.path.basename(os.path.dirname(os.path.abspath(percorso))) == "en" else "it"
     with open(percorso, encoding="utf-8") as f:
         s = f.read()
     m = re.search(r'<title data-t-titolo="titolo\.([^"]+)">', s)
     if not m:
         return None, f"{nome}: manca <title data-t-titolo>"
     chiave = m.group(1)
-    titolo = testi.get(f"titolo.{chiave}", {}).get("it")
-    descr = testi.get(f"descr.{chiave}", {}).get("it")
+    titolo = testi.get(f"titolo.{chiave}", {}).get(lingua)
+    descr = testi.get(f"descr.{chiave}", {}).get(lingua)
     if not titolo or not descr:
         return None, f"{nome}: mancano titolo.{chiave} o descr.{chiave} in js/testi.js"
     sez = IMMAGINI_SEZIONE.get(nome)
-    alt = testi[sez[1]]["it"] if sez else testi["seo.immagine.alt"]["it"]
-    nuovo = blocco(nome, chiave, titolo, descr, alt, radice_di(percorso))
+    alt = testi[sez[1]][lingua] if sez else testi["seo.immagine.alt"][lingua]
+    nuovo = blocco(nome, chiave, titolo, descr, alt, radice_di(percorso), lingua)
     if INIZIO in s:
         s = re.sub(re.escape(INIZIO) + r".*?" + re.escape(FINE), lambda _: nuovo, s, flags=re.S)
     else:
@@ -222,11 +229,11 @@ def scrivi_sitemap(pagine):
              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
              'xmlns:xhtml="http://www.w3.org/1999/xhtml">']
     for nome in pagine:
-        u = url_pagina(nome)
-        for loc in (u, u + "?lang=en"):
+        u, u_en = url_pagina(nome, "it"), url_pagina(nome, "en")
+        for loc in (u, u_en):
             righe += ["  <url>", f"    <loc>{e(loc)}</loc>", f"    <lastmod>{oggi}</lastmod>",
                       f'    <xhtml:link rel="alternate" hreflang="it" href="{e(u)}"/>',
-                      f'    <xhtml:link rel="alternate" hreflang="en" href="{e(u + "?lang=en")}"/>',
+                      f'    <xhtml:link rel="alternate" hreflang="en" href="{e(u_en)}"/>',
                       f'    <xhtml:link rel="alternate" hreflang="x-default" href="{e(u)}"/>',
                       "  </url>"]
     righe.append("</urlset>")
@@ -271,9 +278,15 @@ def main():
             continue
         nome, errore = aggiorna_pagina(percorso, testi)
         (errori.append(errore) if errore else fatte.append(nome))
+    # C103 · pagine inglesi: scritte dalle italiane appena aggiornate, poi il blocco SEO in inglese
+    import inglese
+    for nome in inglese.genera(escluse=tuple(RINVII), testi=testi):
+        _, errore = aggiorna_pagina(os.path.join(CARTELLA, "en", nome), testi)
+        if errore:
+            errori.append("en/" + errore)
     pagine = ["index.html"] + [p for p in fatte if p != "index.html" and p not in MAI_INDICIZZARE]
     scrivi_sitemap(pagine)
-    print(f"{len(fatte)} pagine aggiornate · indicizza: {INDICIZZA} · base: {BASE}")
+    print(f"{len(fatte)} pagine aggiornate, anche in en/ · indicizza: {INDICIZZA} · base: {BASE}")
     for x in errori:
         print("ATTENZIONE:", x)
 

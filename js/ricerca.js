@@ -93,7 +93,7 @@
     if (r.length) {
       html += '<ol class="cerca-risultati" aria-labelledby="cerca-titolo">' + r.map(function (x) {
         var v = x.v, nome = v.t[L] || v.pt[L];
-        var href = v.p + (L === 'en' ? '?lang=en' : '') + (v.a ? '#' + encodeURIComponent(v.a) : '');
+        var href = v.p + (v.a ? '#' + encodeURIComponent(v.a) : '');
         var pagina = v.t[L] && v.pt[L] && v.pt[L] !== v.t[L] ? '<span class="cerca-risultati__pagina">' + esc(v.pt[L]) + '</span>' : '';
         return '<li>' + pagina + '<a href="' + esc(href) + '">' + esc(nome) + '</a>' +
           '<p>' + estratto(v.x[L] || '', ps) + '</p></li>';
