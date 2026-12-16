@@ -939,6 +939,15 @@ html.accessibile .dlg-input, html.accessibile .dlg-chiudi { border-color: var(--
 .lettura__testo .testo:last-child { margin-bottom: 0; }
 .lettura__elenco { padding-left: 1.2em; }
 .lettura__elenco li { margin: 0 0 8px; padding-left: 4px; }
+/* C86 · tabella della memoria del browser (Privacy): stessi colori e filetti della pagina; sul telefono
+   scorre di lato dentro il suo riquadro (raggiungibile da tastiera), la pagina no (WCAG 1.4.10) */
+.lettura__tabella { margin: 0 0 20px; overflow-x: auto; }
+.lettura__tabella:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+.lettura__tabella table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 16px; line-height: 1.5; }
+.lettura__tabella caption { text-align: left; font-weight: 700; margin-bottom: 8px; }
+.lettura__tabella th, .lettura__tabella td { text-align: left; vertical-align: top; padding: 10px 12px 10px 0; border-bottom: 1px solid currentColor; }
+.lettura__tabella thead th { border-bottom-width: 2px; }
+.lettura__tabella tbody th { font-weight: 600; word-break: break-word; }
 .lettura__testo .bottone { color: var(--mf-viola-blu); border-color: var(--mf-viola-blu); }
 .lettura__testo .bottone:hover { background: var(--mf-viola-blu); color: var(--mf-bianco); }
 @media (max-width: 760px) { .lettura__blocco { grid-template-columns: minmax(0, 1fr); padding: 28px 0 36px; } }
