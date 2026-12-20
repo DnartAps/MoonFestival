@@ -5,7 +5,7 @@
 
    Tipi: testo, area (testo lungo), email, tel, data, numero, link, cap (5 cifre), comune (si sceglie tra i comuni
    del CAP, elenco in js/comuni-cap.js), scelta (una sola), scelte (più risposte), file, consenso (casella),
-   info (solo testo da leggere). Aggiornato dal foglio del 01/12/2026.
+   info (solo testo da leggere). Aggiornato dal foglio del 20/12/2026.
    "se": il campo compare solo se un altro campo ha un certo valore (vale: uno o più valori; non; piuDi).
    Un "se" su una pagina (blocco) apre la pagina intera solo con quella risposta.
    "fonte": opzioni prese dal programma (laboratori e loro turni). */
@@ -218,8 +218,8 @@ window.MOON_MODULI = {
        "en": "Town or city"
       },
       "aiuto": {
-       "it": "Lo scegli tra i comuni di quel CAP: se è uno solo, lo mettiamo noi.",
-       "en": "Choose it from the towns with that postcode: if there is only one, we fill it in for you."
+       "it": "Scrivi le prime lettere e scegli il tuo comune dall'elenco.",
+       "en": "Type the first letters and choose your municipality from the list."
       },
       "se": {
        "campo": "paese",
@@ -280,6 +280,78 @@ window.MOON_MODULI = {
        "en": "Describe it in a few lines"
       },
       "max": 500
+     },
+     {
+      "id": "anno_debutto",
+      "tipo": "numero",
+      "et": {
+       "it": "In che anno ha debuttato?",
+       "en": "In what year did it premiere?"
+      },
+      "aiuto": {
+       "it": "Se non ha ancora debuttato, lascia vuoto.",
+       "en": "If it hasn't premiered yet, leave blank."
+      }
+     },
+     {
+      "id": "tipo_prima",
+      "tipo": "scelta",
+      "et": {
+       "it": "Al Moon sarebbe",
+       "en": "At the Moon it would be"
+      },
+      "aiuto": {
+       "it": "Ci serve per raccontare il programma ai bandi. Lo confermiamo insieme dopo la selezione.",
+       "en": "We need this to describe the programme in funding applications. We'll confirm it together after the selection."
+      },
+      "opz": [
+       {
+        "it": "Una prima assoluta: non è mai andato in scena",
+        "en": "A world premiere: it has never been staged"
+       },
+       {
+        "it": "Una prima nazionale: mai visto in Italia",
+        "en": "A national premiere: never seen in Italy"
+       },
+       {
+        "it": "Una prima regionale: mai visto in Piemonte",
+        "en": "A regional premiere: never seen in Piedmont"
+       },
+       {
+        "it": "Già visto in Piemonte",
+        "en": "Already seen in Piedmont"
+       }
+      ]
+     },
+     {
+      "id": "gia_torino",
+      "tipo": "scelta",
+      "et": {
+       "it": "L'avete già presentato a Torino o in provincia negli ultimi due anni?",
+       "en": "Have you already presented it in Turin or its province in the last two years?"
+      },
+      "opz": [
+       {
+        "it": "Sì",
+        "en": "Yes"
+       },
+       {
+        "it": "No",
+        "en": "No"
+       }
+      ]
+     },
+     {
+      "id": "gia_torino_dove",
+      "tipo": "testo",
+      "et": {
+       "it": "Dove e quando?",
+       "en": "Where and when?"
+      },
+      "se": {
+       "campo": "gia_torino",
+       "vale": "Sì"
+      }
      },
      {
       "id": "categoria",
@@ -361,21 +433,25 @@ window.MOON_MODULI = {
       "tipo": "scelta",
       "obbl": true,
       "et": {
-       "it": "Sta fermo o si muove?",
-       "en": "Does it stay in one place or move?"
+       "it": "Dove va in scena?",
+       "en": "Where is it performed?"
+      },
+      "aiuto": {
+       "it": "Al Moon ci sono due modi: in una postazione fissa (una piazza, un cortile, una cantina) dove il pubblico si ferma a guardare, oppure itinerante, per le vie del borgo, in mezzo al pubblico.",
+       "en": "At the Moon there are two ways: at a fixed spot (a square, a courtyard, a cellar) where the audience stops to watch, or on the move, through the streets of the village, among the audience."
       },
       "opz": [
        {
-        "it": "Fisso, in un punto",
-        "en": "Fixed, in one spot"
+        "it": "In una postazione fissa",
+        "en": "At a fixed spot"
        },
        {
-        "it": "Itinerante, si muove tra il pubblico",
-        "en": "Roaming, it moves among the audience"
+        "it": "Itinerante, per le vie del borgo",
+        "en": "On the move, through the streets of the village"
        },
        {
-        "it": "Può essere tutti e due",
-        "en": "It can be both"
+        "it": "Va bene in tutti e due i modi",
+        "en": "Either way works"
        }
       ]
      },
@@ -1060,6 +1136,73 @@ window.MOON_MODULI = {
       "min": 1
      },
      {
+      "id": "minori",
+      "tipo": "scelta",
+      "obbl": true,
+      "et": {
+       "it": "Nel gruppo ci sono persone con meno di 18 anni?",
+       "en": "Are there people under 18 in the group?"
+      },
+      "aiuto": {
+       "it": "Per loro ti chiederemo l'autorizzazione di chi esercita la responsabilità genitoriale.",
+       "en": "For them we will ask for authorisation from whoever holds parental responsibility."
+      },
+      "opz": [
+       {
+        "it": "Sì",
+        "en": "Yes"
+       },
+       {
+        "it": "No",
+        "en": "No"
+       }
+      ],
+      "se": {
+       "campo": "persone",
+       "piuDi": 1
+      }
+     },
+     {
+      "id": "sede",
+      "tipo": "testo",
+      "et": {
+       "it": "Da dove viene la compagnia?",
+       "en": "Where is the company from?"
+      },
+      "aiuto": {
+       "it": "Città e Paese, se è diverso da dove vivi tu. Ci serve per raccontare ai bandi da dove arrivano gli artisti del festival.",
+       "en": "City and country, if different from where you live. We need this to tell funders where the festival's artists come from."
+      }
+     },
+     {
+      "id": "under35",
+      "tipo": "numero",
+      "et": {
+       "it": "Quante persone del gruppo hanno meno di 35 anni?",
+       "en": "How many people in the group are under 35?"
+      },
+      "aiuto": {
+       "it": "Lascia vuoto se nessuna.",
+       "en": "Leave blank if none."
+      }
+     },
+     {
+      "id": "under30",
+      "tipo": "numero",
+      "et": {
+       "it": "E quante di loro hanno meno di 30 anni?",
+       "en": "And how many of them are under 30?"
+      },
+      "aiuto": {
+       "it": "Lascia vuoto se nessuna.",
+       "en": "Leave blank if none."
+      },
+      "se": {
+       "campo": "under35",
+       "piuDi": 0
+      }
+     },
+     {
       "id": "eta_media",
       "tipo": "scelta",
       "et": {
@@ -1167,26 +1310,51 @@ window.MOON_MODULI = {
       ]
      },
      {
-      "id": "vegani",
+      "id": "dieta_info",
+      "tipo": "info",
+      "et": {
+       "it": "Come mangia il gruppo?",
+       "en": "How does the group eat?"
+      },
+      "aiuto": {
+       "it": "La cucina del Moon è vegetariana: un festival che crede nella sostenibilità lo è anche a tavola. Scrivi quante persone per ognuna, 0 se nessuna.",
+       "en": "The Moon kitchen is vegetarian: a festival that believes in sustainability is sustainable at the table too. Write how many people for each option, 0 if none."
+      }
+     },
+     {
+      "id": "persone_onnivore",
       "tipo": "numero",
       "obbl": true,
       "et": {
-       "it": "Quante persone del gruppo mangiano vegano?",
-       "en": "How many people in the group eat vegan?"
-      },
-      "aiuto": {
-       "it": "La cucina del Moon è vegetariana: un festival che crede nella sostenibilità lo è anche a tavola. Cuciniamo tutto noi. Scrivi 0 se nessuna.",
-       "en": "The Moon kitchen is vegetarian: a festival that believes in sustainability is sustainable at the table too. We cook everything. Write 0 if nobody."
-      },
-      "min": 1
+       "it": "Persone onnivore",
+       "en": "Omnivores"
+      }
      },
      {
-      "id": "allergie_si",
+      "id": "persone_vegetariane",
+      "tipo": "numero",
+      "obbl": true,
+      "et": {
+       "it": "Persone vegetariane",
+       "en": "Vegetarians"
+      }
+     },
+     {
+      "id": "persone_vegane",
+      "tipo": "numero",
+      "obbl": true,
+      "et": {
+       "it": "Persone vegane",
+       "en": "Vegans"
+      }
+     },
+     {
+      "id": "esigenze_si",
       "tipo": "scelta",
       "obbl": true,
       "et": {
-       "it": "Nel gruppo ci sono allergie o intolleranze alimentari serie?",
-       "en": "Does anyone in the group have serious food allergies or intolerances?"
+       "it": "Nel gruppo ci sono allergie o intolleranze?",
+       "en": "Does anyone in the group have allergies or intolerances?"
       },
       "aiuto": {
        "it": "Meglio saperlo subito: in cucina ci organizziamo per tempo.",
@@ -1206,17 +1374,16 @@ window.MOON_MODULI = {
      {
       "id": "allergie_persone",
       "tipo": "numero",
-      "obbl": true,
       "et": {
-       "it": "Quante persone?",
-       "en": "How many people?"
+       "it": "Quante persone hanno allergie o intolleranze?",
+       "en": "How many people have allergies or intolerances?"
       },
       "aiuto": {
-       "it": "Per ognuna ti chiediamo cosa e quanto è seria, fino a 4 persone. Se sono di più, scrivilo in «Vuoi dirci qualcos’altro?».",
-       "en": "For each person we ask what it is and how serious, up to 4 people. If there are more, write it in “Anything else to tell us?”."
+       "it": "Lascia vuoto se nessuna. Per ognuna ti chiediamo cosa e quanto è seria, anche per tracce e contaminazioni, fino a 4 persone.",
+       "en": "Leave blank if none. For each person we will ask what and how serious it is, including traces and cross-contamination, up to 4 people."
       },
       "se": {
-       "campo": "allergie_si",
+       "campo": "esigenze_si",
        "vale": "Sì"
       },
       "min": 1
@@ -1295,8 +1462,8 @@ window.MOON_MODULI = {
         "en": "Intolerance: a little does no harm"
        },
        {
-        "it": "Allergia: anche le tracce fanno male",
-        "en": "Allergy: even traces cause harm"
+        "it": "Allergia: anche tracce e contaminazioni fanno male",
+        "en": "Allergy: even traces and cross-contamination are harmful"
        },
        {
         "it": "Allergia grave: rischio di reazione forte",
@@ -1382,8 +1549,8 @@ window.MOON_MODULI = {
         "en": "Intolerance: a little does no harm"
        },
        {
-        "it": "Allergia: anche le tracce fanno male",
-        "en": "Allergy: even traces cause harm"
+        "it": "Allergia: anche tracce e contaminazioni fanno male",
+        "en": "Allergy: even traces and cross-contamination are harmful"
        },
        {
         "it": "Allergia grave: rischio di reazione forte",
@@ -1469,8 +1636,8 @@ window.MOON_MODULI = {
         "en": "Intolerance: a little does no harm"
        },
        {
-        "it": "Allergia: anche le tracce fanno male",
-        "en": "Allergy: even traces cause harm"
+        "it": "Allergia: anche tracce e contaminazioni fanno male",
+        "en": "Allergy: even traces and cross-contamination are harmful"
        },
        {
         "it": "Allergia grave: rischio di reazione forte",
@@ -1556,8 +1723,8 @@ window.MOON_MODULI = {
         "en": "Intolerance: a little does no harm"
        },
        {
-        "it": "Allergia: anche le tracce fanno male",
-        "en": "Allergy: even traces cause harm"
+        "it": "Allergia: anche tracce e contaminazioni fanno male",
+        "en": "Allergy: even traces and cross-contamination are harmful"
        },
        {
         "it": "Allergia grave: rischio di reazione forte",
@@ -1567,6 +1734,18 @@ window.MOON_MODULI = {
       "se": {
        "campo": "allergie_persone",
        "piuDi": 3
+      }
+     },
+     {
+      "id": "altre_esigenze",
+      "tipo": "area",
+      "et": {
+       "it": "Altre esigenze alimentari?",
+       "en": "Any other dietary needs?"
+      },
+      "aiuto": {
+       "it": "Per esempio esigenze per motivi religiosi o di salute. Se le persone con allergie sono più di 4, scrivile qui.",
+       "en": "For example needs for religious or health reasons. If more than 4 people have allergies, write them here."
       }
      }
     ]
@@ -1628,6 +1807,18 @@ window.MOON_MODULI = {
        "en": "One per line."
       },
       "righe": true
+     },
+     {
+      "id": "premi",
+      "tipo": "area",
+      "et": {
+       "it": "Premi, festival e rassegne principali",
+       "en": "Awards, festivals and main showcases"
+      },
+      "aiuto": {
+       "it": "Bastano i più importanti, uno per riga.",
+       "en": "The most important ones are enough, one per line."
+      }
      }
     ],
     "intro": {
@@ -1771,8 +1962,8 @@ window.MOON_MODULI = {
        "en": "I would like to join Dnart APS and get a membership card: please email me the information."
       },
       "aiuto": {
-       "it": "Dnart APS fa parte di ARCI. Associarsi è un bel modo per sostenerci.",
-       "en": "Dnart APS is part of ARCI. Joining is a lovely way to support us."
+       "it": "Il Moon dura tre giorni, Dnart tutto l'anno. Con la tessera ci sei anche tu.",
+       "en": "The Moon lasts three days, Dnart all year round. With the membership card you are part of it too."
       }
      }
     ]
@@ -1977,8 +2168,8 @@ window.MOON_MODULI = {
        "en": "Town or city"
       },
       "aiuto": {
-       "it": "Lo scegli tra i comuni di quel CAP: se è uno solo, lo mettiamo noi.",
-       "en": "Choose it from the towns with that postcode: if there is only one, we fill it in for you."
+       "it": "Scrivi le prime lettere e scegli il tuo comune dall'elenco.",
+       "en": "Type the first letters and choose your municipality from the list."
       },
       "se": {
        "campo": "paese",
@@ -2572,6 +2763,33 @@ window.MOON_MODULI = {
       "min": 1
      },
      {
+      "id": "minori",
+      "tipo": "scelta",
+      "obbl": true,
+      "et": {
+       "it": "Nel gruppo ci sono persone con meno di 18 anni?",
+       "en": "Are there people under 18 in the group?"
+      },
+      "aiuto": {
+       "it": "Per loro ti chiederemo l'autorizzazione di chi esercita la responsabilità genitoriale.",
+       "en": "For them we will ask for authorisation from whoever holds parental responsibility."
+      },
+      "opz": [
+       {
+        "it": "Sì",
+        "en": "Yes"
+       },
+       {
+        "it": "No",
+        "en": "No"
+       }
+      ],
+      "se": {
+       "campo": "persone",
+       "piuDi": 1
+      }
+     },
+     {
       "id": "territorio",
       "tipo": "scelta",
       "et": {
@@ -2602,26 +2820,51 @@ window.MOON_MODULI = {
       ]
      },
      {
-      "id": "vegani",
+      "id": "dieta_info",
+      "tipo": "info",
+      "et": {
+       "it": "Come mangia il gruppo?",
+       "en": "How does the group eat?"
+      },
+      "aiuto": {
+       "it": "La cucina del Moon è vegetariana: un festival che crede nella sostenibilità lo è anche a tavola. Scrivi quante persone per ognuna, 0 se nessuna.",
+       "en": "The Moon kitchen is vegetarian: a festival that believes in sustainability is sustainable at the table too. Write how many people for each option, 0 if none."
+      }
+     },
+     {
+      "id": "persone_onnivore",
       "tipo": "numero",
       "obbl": true,
       "et": {
-       "it": "Quante persone del gruppo mangiano vegano?",
-       "en": "How many people in the group eat vegan?"
-      },
-      "aiuto": {
-       "it": "La cucina del Moon è vegetariana: un festival che crede nella sostenibilità lo è anche a tavola. Cuciniamo tutto noi. Scrivi 0 se nessuna.",
-       "en": "The Moon kitchen is vegetarian: a festival that believes in sustainability is sustainable at the table too. We cook everything. Write 0 if nobody."
-      },
-      "min": 1
+       "it": "Persone onnivore",
+       "en": "Omnivores"
+      }
      },
      {
-      "id": "allergie_si",
+      "id": "persone_vegetariane",
+      "tipo": "numero",
+      "obbl": true,
+      "et": {
+       "it": "Persone vegetariane",
+       "en": "Vegetarians"
+      }
+     },
+     {
+      "id": "persone_vegane",
+      "tipo": "numero",
+      "obbl": true,
+      "et": {
+       "it": "Persone vegane",
+       "en": "Vegans"
+      }
+     },
+     {
+      "id": "esigenze_si",
       "tipo": "scelta",
       "obbl": true,
       "et": {
-       "it": "Nel gruppo ci sono allergie o intolleranze alimentari serie?",
-       "en": "Does anyone in the group have serious food allergies or intolerances?"
+       "it": "Nel gruppo ci sono allergie o intolleranze?",
+       "en": "Does anyone in the group have allergies or intolerances?"
       },
       "aiuto": {
        "it": "Meglio saperlo subito: in cucina ci organizziamo per tempo.",
@@ -2641,17 +2884,16 @@ window.MOON_MODULI = {
      {
       "id": "allergie_persone",
       "tipo": "numero",
-      "obbl": true,
       "et": {
-       "it": "Quante persone?",
-       "en": "How many people?"
+       "it": "Quante persone hanno allergie o intolleranze?",
+       "en": "How many people have allergies or intolerances?"
       },
       "aiuto": {
-       "it": "Per ognuna ti chiediamo cosa e quanto è seria, fino a 4 persone. Se sono di più, scrivilo in «Vuoi dirci qualcos’altro?».",
-       "en": "For each person we ask what it is and how serious, up to 4 people. If there are more, write it in “Anything else to tell us?”."
+       "it": "Lascia vuoto se nessuna. Per ognuna ti chiediamo cosa e quanto è seria, anche per tracce e contaminazioni, fino a 4 persone.",
+       "en": "Leave blank if none. For each person we will ask what and how serious it is, including traces and cross-contamination, up to 4 people."
       },
       "se": {
-       "campo": "allergie_si",
+       "campo": "esigenze_si",
        "vale": "Sì"
       },
       "min": 1
@@ -2730,8 +2972,8 @@ window.MOON_MODULI = {
         "en": "Intolerance: a little does no harm"
        },
        {
-        "it": "Allergia: anche le tracce fanno male",
-        "en": "Allergy: even traces cause harm"
+        "it": "Allergia: anche tracce e contaminazioni fanno male",
+        "en": "Allergy: even traces and cross-contamination are harmful"
        },
        {
         "it": "Allergia grave: rischio di reazione forte",
@@ -2817,8 +3059,8 @@ window.MOON_MODULI = {
         "en": "Intolerance: a little does no harm"
        },
        {
-        "it": "Allergia: anche le tracce fanno male",
-        "en": "Allergy: even traces cause harm"
+        "it": "Allergia: anche tracce e contaminazioni fanno male",
+        "en": "Allergy: even traces and cross-contamination are harmful"
        },
        {
         "it": "Allergia grave: rischio di reazione forte",
@@ -2904,8 +3146,8 @@ window.MOON_MODULI = {
         "en": "Intolerance: a little does no harm"
        },
        {
-        "it": "Allergia: anche le tracce fanno male",
-        "en": "Allergy: even traces cause harm"
+        "it": "Allergia: anche tracce e contaminazioni fanno male",
+        "en": "Allergy: even traces and cross-contamination are harmful"
        },
        {
         "it": "Allergia grave: rischio di reazione forte",
@@ -2991,8 +3233,8 @@ window.MOON_MODULI = {
         "en": "Intolerance: a little does no harm"
        },
        {
-        "it": "Allergia: anche le tracce fanno male",
-        "en": "Allergy: even traces cause harm"
+        "it": "Allergia: anche tracce e contaminazioni fanno male",
+        "en": "Allergy: even traces and cross-contamination are harmful"
        },
        {
         "it": "Allergia grave: rischio di reazione forte",
@@ -3002,6 +3244,18 @@ window.MOON_MODULI = {
       "se": {
        "campo": "allergie_persone",
        "piuDi": 3
+      }
+     },
+     {
+      "id": "altre_esigenze",
+      "tipo": "area",
+      "et": {
+       "it": "Altre esigenze alimentari?",
+       "en": "Any other dietary needs?"
+      },
+      "aiuto": {
+       "it": "Per esempio esigenze per motivi religiosi o di salute. Se le persone con allergie sono più di 4, scrivile qui.",
+       "en": "For example needs for religious or health reasons. If more than 4 people have allergies, write them here."
       }
      }
     ]
@@ -3205,8 +3459,8 @@ window.MOON_MODULI = {
        "en": "I would like to join Dnart APS and get a membership card: please email me the information."
       },
       "aiuto": {
-       "it": "Dnart APS fa parte di ARCI. Associarsi è un bel modo per sostenerci.",
-       "en": "Dnart APS is part of ARCI. Joining is a lovely way to support us."
+       "it": "Il Moon dura tre giorni, Dnart tutto l'anno. Con la tessera ci sei anche tu.",
+       "en": "The Moon lasts three days, Dnart all year round. With the membership card you are part of it too."
       }
      }
     ]
@@ -3411,8 +3665,8 @@ window.MOON_MODULI = {
        "en": "Town or city"
       },
       "aiuto": {
-       "it": "Lo scegli tra i comuni di quel CAP: se è uno solo, lo mettiamo noi.",
-       "en": "Choose it from the towns with that postcode: if there is only one, we fill it in for you."
+       "it": "Scrivi le prime lettere e scegli il tuo comune dall'elenco.",
+       "en": "Type the first letters and choose your municipality from the list."
       },
       "se": {
        "campo": "paese",
@@ -4088,26 +4342,78 @@ window.MOON_MODULI = {
       "min": 1
      },
      {
-      "id": "vegani",
-      "tipo": "numero",
-      "obbl": true,
-      "et": {
-       "it": "Quante persone del gruppo mangiano vegano?",
-       "en": "How many people in the group eat vegan?"
-      },
-      "aiuto": {
-       "it": "La cucina del Moon è vegetariana: un festival che crede nella sostenibilità lo è anche a tavola. Cuciniamo tutto noi. Scrivi 0 se nessuna.",
-       "en": "The Moon kitchen is vegetarian: a festival that believes in sustainability is sustainable at the table too. We cook everything. Write 0 if nobody."
-      },
-      "min": 1
-     },
-     {
-      "id": "allergie_si",
+      "id": "minori",
       "tipo": "scelta",
       "obbl": true,
       "et": {
-       "it": "Nel gruppo ci sono allergie o intolleranze alimentari serie?",
-       "en": "Does anyone in the group have serious food allergies or intolerances?"
+       "it": "Nel gruppo ci sono persone con meno di 18 anni?",
+       "en": "Are there people under 18 in the group?"
+      },
+      "aiuto": {
+       "it": "Per loro ti chiederemo l'autorizzazione di chi esercita la responsabilità genitoriale.",
+       "en": "For them we will ask for authorisation from whoever holds parental responsibility."
+      },
+      "opz": [
+       {
+        "it": "Sì",
+        "en": "Yes"
+       },
+       {
+        "it": "No",
+        "en": "No"
+       }
+      ],
+      "se": {
+       "campo": "persone",
+       "piuDi": 1
+      }
+     },
+     {
+      "id": "dieta_info",
+      "tipo": "info",
+      "et": {
+       "it": "Come mangia il gruppo?",
+       "en": "How does the group eat?"
+      },
+      "aiuto": {
+       "it": "La cucina del Moon è vegetariana: un festival che crede nella sostenibilità lo è anche a tavola. Scrivi quante persone per ognuna, 0 se nessuna.",
+       "en": "The Moon kitchen is vegetarian: a festival that believes in sustainability is sustainable at the table too. Write how many people for each option, 0 if none."
+      }
+     },
+     {
+      "id": "persone_onnivore",
+      "tipo": "numero",
+      "obbl": true,
+      "et": {
+       "it": "Persone onnivore",
+       "en": "Omnivores"
+      }
+     },
+     {
+      "id": "persone_vegetariane",
+      "tipo": "numero",
+      "obbl": true,
+      "et": {
+       "it": "Persone vegetariane",
+       "en": "Vegetarians"
+      }
+     },
+     {
+      "id": "persone_vegane",
+      "tipo": "numero",
+      "obbl": true,
+      "et": {
+       "it": "Persone vegane",
+       "en": "Vegans"
+      }
+     },
+     {
+      "id": "esigenze_si",
+      "tipo": "scelta",
+      "obbl": true,
+      "et": {
+       "it": "Nel gruppo ci sono allergie o intolleranze?",
+       "en": "Does anyone in the group have allergies or intolerances?"
       },
       "aiuto": {
        "it": "Meglio saperlo subito: in cucina ci organizziamo per tempo.",
@@ -4127,17 +4433,16 @@ window.MOON_MODULI = {
      {
       "id": "allergie_persone",
       "tipo": "numero",
-      "obbl": true,
       "et": {
-       "it": "Quante persone?",
-       "en": "How many people?"
+       "it": "Quante persone hanno allergie o intolleranze?",
+       "en": "How many people have allergies or intolerances?"
       },
       "aiuto": {
-       "it": "Per ognuna ti chiediamo cosa e quanto è seria, fino a 4 persone. Se sono di più, scrivilo in «Vuoi dirci qualcos’altro?».",
-       "en": "For each person we ask what it is and how serious, up to 4 people. If there are more, write it in “Anything else to tell us?”."
+       "it": "Lascia vuoto se nessuna. Per ognuna ti chiediamo cosa e quanto è seria, anche per tracce e contaminazioni, fino a 4 persone.",
+       "en": "Leave blank if none. For each person we will ask what and how serious it is, including traces and cross-contamination, up to 4 people."
       },
       "se": {
-       "campo": "allergie_si",
+       "campo": "esigenze_si",
        "vale": "Sì"
       },
       "min": 1
@@ -4216,8 +4521,8 @@ window.MOON_MODULI = {
         "en": "Intolerance: a little does no harm"
        },
        {
-        "it": "Allergia: anche le tracce fanno male",
-        "en": "Allergy: even traces cause harm"
+        "it": "Allergia: anche tracce e contaminazioni fanno male",
+        "en": "Allergy: even traces and cross-contamination are harmful"
        },
        {
         "it": "Allergia grave: rischio di reazione forte",
@@ -4303,8 +4608,8 @@ window.MOON_MODULI = {
         "en": "Intolerance: a little does no harm"
        },
        {
-        "it": "Allergia: anche le tracce fanno male",
-        "en": "Allergy: even traces cause harm"
+        "it": "Allergia: anche tracce e contaminazioni fanno male",
+        "en": "Allergy: even traces and cross-contamination are harmful"
        },
        {
         "it": "Allergia grave: rischio di reazione forte",
@@ -4390,8 +4695,8 @@ window.MOON_MODULI = {
         "en": "Intolerance: a little does no harm"
        },
        {
-        "it": "Allergia: anche le tracce fanno male",
-        "en": "Allergy: even traces cause harm"
+        "it": "Allergia: anche tracce e contaminazioni fanno male",
+        "en": "Allergy: even traces and cross-contamination are harmful"
        },
        {
         "it": "Allergia grave: rischio di reazione forte",
@@ -4477,8 +4782,8 @@ window.MOON_MODULI = {
         "en": "Intolerance: a little does no harm"
        },
        {
-        "it": "Allergia: anche le tracce fanno male",
-        "en": "Allergy: even traces cause harm"
+        "it": "Allergia: anche tracce e contaminazioni fanno male",
+        "en": "Allergy: even traces and cross-contamination are harmful"
        },
        {
         "it": "Allergia grave: rischio di reazione forte",
@@ -4488,6 +4793,18 @@ window.MOON_MODULI = {
       "se": {
        "campo": "allergie_persone",
        "piuDi": 3
+      }
+     },
+     {
+      "id": "altre_esigenze",
+      "tipo": "area",
+      "et": {
+       "it": "Altre esigenze alimentari?",
+       "en": "Any other dietary needs?"
+      },
+      "aiuto": {
+       "it": "Per esempio esigenze per motivi religiosi o di salute. Se le persone con allergie sono più di 4, scrivile qui.",
+       "en": "For example needs for religious or health reasons. If more than 4 people have allergies, write them here."
       }
      }
     ]
@@ -4548,20 +4865,19 @@ window.MOON_MODULI = {
        "en": "One per line."
       },
       "righe": true
-     }
-    ],
-    "intro": {
-     "it": "Puoi caricare i file qui sotto oppure incollare dei link. Foto in JPG o PNG, documenti in PDF, massimo 10 MB per file.",
-     "en": "You can upload files below or paste links. Photos as JPG or PNG, documents as PDF, up to 10 MB per file."
-    }
-   },
-   {
-    "id": "anche-la-luna-ha-le-sue-fasi-facoltativa",
-    "titolo": {
-     "it": "Anche la Luna ha le sue fasi (facoltativa)",
-     "en": "Even the Moon has its phases (optional)"
-    },
-    "campi": [
+     },
+     {
+      "id": "premi",
+      "tipo": "area",
+      "et": {
+       "it": "Esperienze, festival e rassegne principali",
+       "en": "Experience, festivals and main showcases"
+      },
+      "aiuto": {
+       "it": "Bastano le più importanti, una per riga.",
+       "en": "The most important ones are enough, one per line."
+      }
+     },
      {
       "id": "pausa_cura_info",
       "tipo": "info",
@@ -4583,7 +4899,11 @@ window.MOON_MODULI = {
       },
       "max": 2000
      }
-    ]
+    ],
+    "intro": {
+     "it": "Puoi caricare i file qui sotto oppure incollare dei link. Foto in JPG o PNG, documenti in PDF, massimo 10 MB per file.",
+     "en": "You can upload files below or paste links. Photos as JPG or PNG, documents as PDF, up to 10 MB per file."
+    }
    },
    {
     "id": "prima-di-salutarci",
@@ -4691,8 +5011,8 @@ window.MOON_MODULI = {
        "en": "I would like to join Dnart APS and get a membership card: please email me the information."
       },
       "aiuto": {
-       "it": "Dnart APS fa parte di ARCI. Associarsi è un bel modo per sostenerci.",
-       "en": "Dnart APS is part of ARCI. Joining is a lovely way to support us."
+       "it": "Il Moon dura tre giorni, Dnart tutto l'anno. Con la tessera ci sei anche tu.",
+       "en": "The Moon lasts three days, Dnart all year round. With the membership card you are part of it too."
       }
      }
     ]
@@ -4759,8 +5079,8 @@ window.MOON_MODULI = {
      "en": "Deadline"
     },
     {
-     "it": "15 giugno 2027",
-     "en": "15 June 2027"
+     "it": "30 giugno 2027",
+     "en": "30 June 2027"
     }
    ]
   ],
@@ -4917,8 +5237,8 @@ window.MOON_MODULI = {
        "en": "Town or city"
       },
       "aiuto": {
-       "it": "Lo scegli tra i comuni di quel CAP: se è uno solo, lo mettiamo noi.",
-       "en": "Choose it from the towns with that postcode: if there is only one, we fill it in for you."
+       "it": "Scrivi le prime lettere e scegli il tuo comune dall'elenco.",
+       "en": "Type the first letters and choose your municipality from the list."
       },
       "se": {
        "campo": "paese",
@@ -5838,15 +6158,46 @@ window.MOON_MODULI = {
      },
      {
       "id": "campeggio",
+      "tipo": "info",
+      "et": {
+       "it": "Si dorme in tenda: ognun* porta la propria attrezzatura.",
+       "en": "You sleep in a tent: everyone brings their own gear."
+      },
+      "aiuto": {
+       "it": "Da portare: tenda, sacco a pelo, materassino e borraccia. Consigliato un sottotelo. La lista completa te la mandiamo per email quando la tua partecipazione è confermata.",
+       "en": "To bring: tent, sleeping bag, sleeping mat and water bottle. A flysheet is recommended. We will email you the full list when your participation is confirmed."
+      }
+     },
+     {
+      "id": "campeggio_manca",
+      "tipo": "scelta",
+      "obbl": true,
+      "et": {
+       "it": "Ti manca qualcosa?",
+       "en": "Are you missing anything?"
+      },
+      "opz": [
+       {
+        "it": "No, ho tutto",
+        "en": "No, I have everything"
+       },
+       {
+        "it": "Sì, mi manca qualcosa",
+        "en": "Yes, I'm missing something"
+       }
+      ]
+     },
+     {
+      "id": "campeggio_cosa",
       "tipo": "scelte",
       "obbl": true,
       "et": {
-       "it": "Cosa porti per il campeggio?",
-       "en": "What are you bringing for camping?"
+       "it": "Cosa ti manca?",
+       "en": "What are you missing?"
       },
       "aiuto": {
-       "it": "Tenda e sacco a pelo li porta ognun*.",
-       "en": "Everyone brings their own tent and sleeping bag."
+       "it": "Ne parliamo insieme prima del Moon Lab.",
+       "en": "We'll talk about it together before the Moon Lab."
       },
       "opz": [
        {
@@ -5866,10 +6217,14 @@ window.MOON_MODULI = {
         "en": "Water bottle"
        },
        {
-        "it": "Mi manca qualcosa: ne parliamo",
-        "en": "I am missing something: let’s talk about it"
+        "it": "Sottotelo",
+        "en": "Flysheet"
        }
-      ]
+      ],
+      "se": {
+       "campo": "campeggio_manca",
+       "vale": "Sì, mi manca qualcosa"
+      }
      },
      {
       "id": "patente",
@@ -5894,8 +6249,12 @@ window.MOON_MODULI = {
       "id": "auto",
       "tipo": "scelta",
       "et": {
-       "it": "Puoi mettere a disposizione la tua auto per il festival?",
-       "en": "Could your car be used for festival needs?"
+       "it": "Puoi mettere a disposizione la tua auto per il Moon Lab e il festival?",
+       "en": "Can you make your car available for the Moon Lab and the festival?"
+      },
+      "aiuto": {
+       "it": "Se serve per l'organizzazione, ti rimborsiamo il carburante. Gli spostamenti si concordano prima e sono solo quelli necessari al progetto.",
+       "en": "If needed for the organisation, we reimburse your fuel. Trips are agreed beforehand and are only those needed for the project."
       },
       "opz": [
        {
@@ -5956,10 +6315,14 @@ window.MOON_MODULI = {
        "en": "What do you eat?"
       },
       "aiuto": {
-       "it": "La cucina del Moon è vegetariana: un festival che crede nella sostenibilità lo è anche a tavola.",
-       "en": "The Moon kitchen is vegetarian: a festival that believes in sustainability is sustainable at the table too."
+       "it": "La cucina del Moon è vegetariana: un festival che crede nella sostenibilità lo è anche a tavola. Ce lo dici per organizzare la cucina.",
+       "en": "The Moon kitchen is vegetarian: a festival that believes in sustainability is sustainable at the table too. Tell us so we can plan the kitchen."
       },
       "opz": [
+       {
+        "it": "Onnivoro",
+        "en": "Omnivore"
+       },
        {
         "it": "Vegetariano",
         "en": "Vegetarian"
@@ -6067,8 +6430,8 @@ window.MOON_MODULI = {
         "en": "Intolerance: a little does no harm"
        },
        {
-        "it": "Allergia: anche le tracce fanno male",
-        "en": "Allergy: even traces cause harm"
+        "it": "Allergia: anche tracce e contaminazioni fanno male",
+        "en": "Allergy: even traces and cross-contamination are harmful"
        },
        {
         "it": "Allergia grave: rischio di reazione forte",
@@ -6210,8 +6573,8 @@ window.MOON_MODULI = {
        "en": "I would like to join Dnart APS and get a membership card: please email me the information."
       },
       "aiuto": {
-       "it": "Dnart APS fa parte di ARCI. Associarsi è un bel modo per sostenerci.",
-       "en": "Dnart APS is part of ARCI. Joining is a lovely way to support us."
+       "it": "Il Moon dura tre giorni, Dnart tutto l'anno. Con la tessera ci sei anche tu.",
+       "en": "The Moon lasts three days, Dnart all year round. With the membership card you are part of it too."
       }
      }
     ]
@@ -6268,8 +6631,8 @@ window.MOON_MODULI = {
      "en": "Deadline"
     },
     {
-     "it": "31 agosto 2027",
-     "en": "31 August 2027"
+     "it": "15 agosto 2027",
+     "en": "15 August 2027"
     }
    ]
   ],
@@ -6426,8 +6789,8 @@ window.MOON_MODULI = {
        "en": "Town or city"
       },
       "aiuto": {
-       "it": "Lo scegli tra i comuni di quel CAP: se è uno solo, lo mettiamo noi.",
-       "en": "Choose it from the towns with that postcode: if there is only one, we fill it in for you."
+       "it": "Scrivi le prime lettere e scegli il tuo comune dall'elenco.",
+       "en": "Type the first letters and choose your municipality from the list."
       },
       "se": {
        "campo": "paese",
@@ -6839,10 +7202,14 @@ window.MOON_MODULI = {
        "en": "What do you eat?"
       },
       "aiuto": {
-       "it": "La cucina del Moon è vegetariana: un festival che crede nella sostenibilità lo è anche a tavola.",
-       "en": "The Moon kitchen is vegetarian: a festival that believes in sustainability is sustainable at the table too."
+       "it": "La cucina del Moon è vegetariana: un festival che crede nella sostenibilità lo è anche a tavola. Ce lo dici per organizzare la cucina.",
+       "en": "The Moon kitchen is vegetarian: a festival that believes in sustainability is sustainable at the table too. Tell us so we can plan the kitchen."
       },
       "opz": [
+       {
+        "it": "Onnivoro",
+        "en": "Omnivore"
+       },
        {
         "it": "Vegetariano",
         "en": "Vegetarian"
@@ -6950,8 +7317,8 @@ window.MOON_MODULI = {
         "en": "Intolerance: a little does no harm"
        },
        {
-        "it": "Allergia: anche le tracce fanno male",
-        "en": "Allergy: even traces cause harm"
+        "it": "Allergia: anche tracce e contaminazioni fanno male",
+        "en": "Allergy: even traces and cross-contamination are harmful"
        },
        {
         "it": "Allergia grave: rischio di reazione forte",
@@ -7067,8 +7434,8 @@ window.MOON_MODULI = {
        "en": "I would like to join Dnart APS and get a membership card: please email me the information."
       },
       "aiuto": {
-       "it": "Dnart APS fa parte di ARCI. Associarsi è un bel modo per sostenerci.",
-       "en": "Dnart APS is part of ARCI. Joining is a lovely way to support us."
+       "it": "Il Moon dura tre giorni, Dnart tutto l'anno. Con la tessera ci sei anche tu.",
+       "en": "The Moon lasts three days, Dnart all year round. With the membership card you are part of it too."
       }
      }
     ]
@@ -7181,8 +7548,8 @@ window.MOON_MODULI = {
        "en": "Town or city"
       },
       "aiuto": {
-       "it": "Lo scegli tra i comuni di quel CAP: se è uno solo, lo mettiamo noi.",
-       "en": "Choose it from the towns with that postcode: if there is only one, we fill it in for you."
+       "it": "Scrivi le prime lettere e scegli il tuo comune dall'elenco.",
+       "en": "Type the first letters and choose your municipality from the list."
       },
       "auto": "address-level2"
      }
@@ -7428,8 +7795,8 @@ window.MOON_MODULI = {
        "en": "I would like to join Dnart APS and get a membership card: please email me the information."
       },
       "aiuto": {
-       "it": "Dnart APS fa parte di ARCI. Associarsi è un bel modo per sostenerci.",
-       "en": "Dnart APS is part of ARCI. Joining is a lovely way to support us."
+       "it": "Il Moon dura tre giorni, Dnart tutto l'anno. Con la tessera ci sei anche tu.",
+       "en": "The Moon lasts three days, Dnart all year round. With the membership card you are part of it too."
       }
      }
     ]
@@ -7548,8 +7915,8 @@ window.MOON_MODULI = {
        "en": "Town or city"
       },
       "aiuto": {
-       "it": "Lo scegli tra i comuni di quel CAP: se è uno solo, lo mettiamo noi.",
-       "en": "Choose it from the towns with that postcode: if there is only one, we fill it in for you."
+       "it": "Scrivi le prime lettere e scegli il tuo comune dall'elenco.",
+       "en": "Type the first letters and choose your municipality from the list."
       },
       "auto": "address-level2"
      }
@@ -7806,8 +8173,8 @@ window.MOON_MODULI = {
        "en": "I would like to join Dnart APS and get a membership card: please email me the information."
       },
       "aiuto": {
-       "it": "Dnart APS fa parte di ARCI. Associarsi è un bel modo per sostenerci.",
-       "en": "Dnart APS is part of ARCI. Joining is a lovely way to support us."
+       "it": "Il Moon dura tre giorni, Dnart tutto l'anno. Con la tessera ci sei anche tu.",
+       "en": "The Moon lasts three days, Dnart all year round. With the membership card you are part of it too."
       }
      }
     ]
@@ -8021,8 +8388,8 @@ window.MOON_MODULI = {
        "en": "Town or city"
       },
       "aiuto": {
-       "it": "Lo scegli tra i comuni di quel CAP: se è uno solo, lo mettiamo noi.",
-       "en": "Choose it from the towns with that postcode: if there is only one, we fill it in for you."
+       "it": "Scrivi le prime lettere e scegli il tuo comune dall'elenco.",
+       "en": "Type the first letters and choose your municipality from the list."
       },
       "se": {
        "campo": "paese",
@@ -8273,8 +8640,8 @@ window.MOON_MODULI = {
        "en": "I would like to join Dnart APS and get a membership card: please email me the information."
       },
       "aiuto": {
-       "it": "Dnart APS fa parte di ARCI. Associarsi è un bel modo per sostenerci.",
-       "en": "Dnart APS is part of ARCI. Joining is a lovely way to support us."
+       "it": "Il Moon dura tre giorni, Dnart tutto l'anno. Con la tessera ci sei anche tu.",
+       "en": "The Moon lasts three days, Dnart all year round. With the membership card you are part of it too."
       }
      }
     ]
@@ -8517,8 +8884,8 @@ window.MOON_MODULI = {
        "en": "Town or city"
       },
       "aiuto": {
-       "it": "Lo scegli tra i comuni di quel CAP: se è uno solo, lo mettiamo noi.",
-       "en": "Choose it from the towns with that postcode: if there is only one, we fill it in for you."
+       "it": "Scrivi le prime lettere e scegli il tuo comune dall'elenco.",
+       "en": "Type the first letters and choose your municipality from the list."
       },
       "se": {
        "campo": "paese",
@@ -9104,8 +9471,8 @@ window.MOON_MODULI = {
        "en": "I would like to join Dnart APS and get a membership card: please email me the information."
       },
       "aiuto": {
-       "it": "Dnart APS fa parte di ARCI. Associarsi è un bel modo per sostenerci.",
-       "en": "Dnart APS is part of ARCI. Joining is a lovely way to support us."
+       "it": "Il Moon dura tre giorni, Dnart tutto l'anno. Con la tessera ci sei anche tu.",
+       "en": "The Moon lasts three days, Dnart all year round. With the membership card you are part of it too."
       }
      }
     ]
@@ -9448,8 +9815,8 @@ window.MOON_MODULI = {
        "en": "I would like to join Dnart APS and get a membership card: please email me the information."
       },
       "aiuto": {
-       "it": "Dnart APS fa parte di ARCI. Associarsi è un bel modo per sostenerci.",
-       "en": "Dnart APS is part of ARCI. Joining is a lovely way to support us."
+       "it": "Il Moon dura tre giorni, Dnart tutto l'anno. Con la tessera ci sei anche tu.",
+       "en": "The Moon lasts three days, Dnart all year round. With the membership card you are part of it too."
       }
      }
     ]
