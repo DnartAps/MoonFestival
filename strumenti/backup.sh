@@ -1,7 +1,7 @@
 #!/bin/bash
 # Moon Festival · copia di backup del sito per il Drive (Cabina C57 · Sarah 37 · sito-funzioni 23)
 # La versione vera resta GitHub: questo zip è solo una copia, da mettere nella cartella Drive
-# «SITO WEB › github_backup» (id 1Yh1f6QjUL8suV0-G_RcIMbZfVDYnsTG9) a ogni pubblicazione (/chiudi).
+# «SITO WEB › github_backup» (id 1m8Cpt4cjWHkLXoODjiZRzM7cpIhQYDeK) a ogni pubblicazione (/chiudi).
 # Prende la versione pubblicata (origin/main), non le modifiche locali: niente CLAUDE.md né .claude/.
 # Uso, dalla cartella del sito:   bash strumenti/backup.sh [cartella di uscita]
 set -e
