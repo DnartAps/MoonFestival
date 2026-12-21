@@ -1114,3 +1114,53 @@ html.accessibile .gal-aperta { background: #000; }
   .split__testo .h2 { font-size: clamp(44px, 2.7vw, 72px); }
   .split__testo .testo { font-size: clamp(18px, 1.15vw, 23px); max-width: 44em; }
 }
+
+/* ==========================================================================
+   C45 · Banner dei cookie e finestra Preferenze (js/consenso.js)
+   Tre bottoni dello stesso peso; il fondo della pagina lascia lo spazio del banner (focus mai coperto).
+   ========================================================================== */
+body { padding-bottom: var(--cookie-h, 0px); }
+html { scroll-padding-bottom: var(--cookie-h, 0px); }
+.cookie {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 900;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px;
+  padding: 16px var(--margine-laterale, 16px); background: var(--mf-viola-profondo, #251B4B); color: #fff;
+  box-shadow: 0 -2px 14px rgba(0, 0, 0, .25);
+}
+.cookie__corpo { flex: 1 1 420px; max-width: 760px; }
+.cookie__titolo { margin: 0 0 4px; font-size: 20px; font-weight: 700; }
+.cookie__testo { margin: 0; font-size: 15px; line-height: 1.45; }
+.cookie__testo a { color: inherit; text-decoration: underline; }
+.cookie__bottoni { display: flex; flex-wrap: wrap; gap: 10px; }
+.cookie__b {
+  min-height: 44px; padding: 0 20px; border: 2px solid #fff; border-radius: 999px; background: transparent; color: #fff;
+  font: inherit; font-size: 16px; font-weight: 600; cursor: pointer;
+}
+.cookie__b:hover { background: rgba(255, 255, 255, .16); }
+.cookie a:focus-visible, .cookie__b:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.cookie__b--scuro { border-color: var(--mf-viola-profondo, #251B4B); color: var(--mf-viola-profondo, #251B4B); }
+.cookie__b--scuro:hover { background: rgba(37, 27, 75, .1); }
+.cookie-pref .cookie__b--scuro:focus-visible, .cookie-pref__x:focus-visible, .cookie-pref input:focus-visible { outline: 3px solid var(--mf-viola-profondo, #251B4B); outline-offset: 3px; }
+.cookie-pref { width: min(560px, calc(100% - 24px)); max-height: calc(100% - 24px); padding: 0; border: 0; border-radius: 12px; background: #fff; color: var(--mf-viola-profondo, #251B4B); overflow: auto; }
+.cookie-pref::backdrop { background: rgba(18, 13, 38, .6); }
+.cookie-pref__cornice { padding: 20px 24px 24px; }
+.cookie-pref__testa { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.cookie-pref__titolo { margin: 0 0 8px; font-size: 24px; font-weight: 700; }
+.cookie-pref__x { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 2px solid currentColor; border-radius: 50%; background: transparent; color: inherit; font: inherit; font-size: 24px; line-height: 1; cursor: pointer; }
+.cookie-pref__riga { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; border-top: 1px solid rgba(37, 27, 75, .25); }
+.cookie-pref__nome { margin: 0 0 2px; font-weight: 700; }
+.cookie-pref__desc { margin: 0; font-size: 15px; }
+.cookie-pref__interruttore { display: flex; align-items: center; gap: 10px; white-space: nowrap; font-weight: 600; }
+.cookie-pref__interruttore input { width: 24px; height: 24px; accent-color: var(--mf-viola-profondo, #251B4B); }
+.cookie-pref__azioni { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; padding-top: 16px; border-top: 1px solid rgba(37, 27, 75, .25); }
+.cookie-pref__esito { min-height: 1.5em; margin: 12px 0 0; font-weight: 600; }
+html.accessibile .cookie { background: #fff; color: #251B4B; border-top: 3px solid #251B4B; box-shadow: none; }
+html.accessibile .cookie__b { border-color: #251B4B; color: #251B4B; }
+html.accessibile .cookie a:focus-visible, html.accessibile .cookie__b:focus-visible { outline-color: #251B4B; }
+
+/* C155 · Conferma dopo l'invio della proposta di collaborazione (come il riquadro dei moduli delle call) */
+.modulo-esito { margin: 32px 0 0; padding: 24px; max-width: 640px; border: 3px solid var(--mf-giallo); background: var(--mf-giallo); color: var(--mf-viola-profondo, #251B4B); scroll-margin-top: 140px; }
+.modulo-esito:focus-visible { outline: 3px solid var(--mf-viola-profondo, #251B4B); outline-offset: 3px; }
+.modulo-esito__titolo { margin: 0 0 8px; font-size: clamp(22px, 3vw, 30px); line-height: 1.15; font-weight: 700; letter-spacing: -.02em; }
+.modulo-esito p { margin: 0 0 8px; font-size: 17px; }
+html.accessibile .modulo-esito { background: #fff; border-color: var(--acc-scuro, #251B4B); }

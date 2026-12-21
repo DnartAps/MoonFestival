@@ -105,6 +105,20 @@
     }
   }
 
+  /* ---------- Blocchi foto + testo sempre alternati (C138, 21/12/2026) ----------
+     Il lato della foto si ricalcola sui blocchi visibili, nell'ordine della pagina: un blocco nascosto dal periodo
+     o dal foglio Interruttori non lascia mai due foto dallo stesso lato. Il primo blocco visibile tiene il lato
+     che ha nell'HTML; i seguenti si alternano. */
+  function alternaLati() {
+    var blocchi = Array.prototype.filter.call(document.querySelectorAll('main .split'), function (el) { return !el.closest('[hidden]'); });
+    if (!blocchi.length) return;
+    var inverso = blocchi[0].classList.contains('split--inverso');
+    blocchi.forEach(function (el, i) {
+      var vuole = inverso ? i % 2 === 0 : i % 2 === 1;
+      el.classList.toggle('split--inverso', vuole);
+    });
+  }
+
   /* ---------- Pagine di approfondimento accese/spente (js/approfondimenti.js) ---------- */
   function applicaApprofondimenti() {
     var A = window.MOON_APPROFONDIMENTI || {};
@@ -130,6 +144,7 @@
     } catch (e) {}
     applicaPeriodo();
     applicaApprofondimenti();
+    alternaLati();
     /* Selettore della stagione nel footer: segna quella attiva e mantiene la lingua */
     document.querySelectorAll('[data-periodo-link]').forEach(function (a) {
       var per = a.getAttribute('data-periodo-link');

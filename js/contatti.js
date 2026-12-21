@@ -201,7 +201,18 @@
     fetch(CONF.url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify({ modulo: 'contatti', titolo: 'Proponi una collaborazione', lingua: L(), pagina: location.pathname, idInvio: idInvio, campi: campi, file: [] }) })
       .then(function (r) { return r.json(); })
-      .then(function (d) { if (!d || !d.ok) throw new Error(d && d.errore); form.reset(); stato.textContent = t('sost.form.grazie'); })
+      .then(function (d) {
+        if (!d || !d.ok) throw new Error(d && d.errore);
+        /* riquadro di conferma come quello dei moduli delle call: sostituisce i campi, focus sul titolo (lo legge lo screen reader) */
+        form.reset(); stato.hidden = true;
+        var box = document.createElement('div');
+        box.className = 'modulo-esito'; box.setAttribute('tabindex', '-1');
+        box.innerHTML = '<p class="modulo-esito__titolo">' + t('sost.form.ok.t') + '</p><p>' + t('sost.form.ok.d') + '</p>';
+        form.hidden = true;
+        form.parentNode.insertBefore(box, form.nextSibling);
+        box.scrollIntoView({ block: 'center' });
+        box.focus();
+      })
       .catch(function () { btn.disabled = false; stato.textContent = t('sost.form.errore'); });
   });
 })();
