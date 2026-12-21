@@ -27,7 +27,7 @@ import re
 
 # ---------------- Impostazioni ----------------
 BASE = "https://moonfestival.it/"   # indirizzo definitivo, con / finale
-INDICIZZA = False                    # False = noindex (sito non ancora finito)
+INDICIZZA = True                     # True = il sito si indicizza (passaggio a moonfestival.it, C18/C78/C114, 21/12/2026)
 IMMAGINE = "assets/img/condivisione/llum-collettivo_MoonFestival_5ed_borgo-notte_condivisione.jpg"
 IMMAGINE_W, IMMAGINE_H = 1200, 630
 # C49 (Sarah 2): immagine di condivisione per sezione, 1200×630, con il suo testo alternativo (chiave di testi.js)
@@ -71,7 +71,11 @@ IMMAGINI_SEZIONE = {
 }
 MAI_INDICIZZARE = {"cerca.html", "area-stampa.html"}     # pagine di servizio: sempre noindex, fuori dalla sitemap
 # C128 · vecchi indirizzi delle pagine rinominate: pagine di rinvio scritte da questo script
-RINVII = {"il-festival.html": "festival", "open-call.html": "call", "info-utili.html": "info"}
+RINVII = {"il-festival.html": "festival", "open-call.html": "call", "info-utili.html": "info",
+          # C78: i vecchi indirizzi del sito su Adobe Portfolio (dalla sua sitemap del 21/12/2026) portano alle pagine nuove
+          "home.html": "./", "sostieni-il-moon.html": "sostieni", "la-tua-cantina.html": "call-cantina",
+          "gallery.html": "edizioni", "archivioprogramma2025.html": "edizioni", "il-festival25.html": "edizioni",
+          "network.html": "partner", "porta-in-scena-la-democrazia.html": "call", "1.html": "programma", "2.html": "programma"}
 
 # Edizione in corso (dati confermati: documento "contenuti", 2.)
 FESTIVAL = {
@@ -247,7 +251,7 @@ def scrivi_rinvii():
     """C128: i vecchi indirizzi con .html delle pagine rinominate portano alla pagina nuova,
     con lingua, anteprima e #ancora (es. info-utili.html?lang=en#orari → info?lang=en#orari)."""
     for vecchio, nuovo in RINVII.items():
-        url = BASE + nuovo
+        url = BASE + ('' if nuovo == './' else nuovo)
         pagina = f"""<!DOCTYPE html>
 <html lang="it">
 <head>
