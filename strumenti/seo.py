@@ -75,7 +75,9 @@ RINVII = {"il-festival.html": "festival", "open-call.html": "call", "info-utili.
           # C78: i vecchi indirizzi del sito su Adobe Portfolio (dalla sua sitemap del 21/12/2026) portano alle pagine nuove
           "home.html": "./", "sostieni-il-moon.html": "sostieni", "la-tua-cantina.html": "call-cantina",
           "gallery.html": "edizioni", "archivioprogramma2025.html": "edizioni", "il-festival25.html": "edizioni",
-          "network.html": "chi-siamo", "porta-in-scena-la-democrazia.html": "call", "1.html": "edizioni", "2.html": "edizioni"}
+          "network.html": "chi-siamo", "porta-in-scena-la-democrazia.html": "call", "1.html": "edizioni", "2.html": "edizioni",
+          # C154 punto 6c: Area stampa tolta dal sito finché non è pronta (la bozza è in .claude/bozze/)
+          "area-stampa.html": "info#contatti"}
 
 # Edizione in corso (dati confermati: documento "contenuti", 2.)
 FESTIVAL = {
@@ -273,6 +275,17 @@ def scrivi_rinvii():
             f.write(pagina)
 
 
+def scrivi_rinvio_en():
+    """C154 punto 6c: /en/area-stampa rimanda a /en/info#contatti (va scritto dopo inglese.genera, che ripulisce en/)."""
+    nuovo = RINVII["area-stampa.html"]
+    with open(os.path.join(CARTELLA, "area-stampa.html"), encoding="utf-8") as f:
+        pagina = f.read()
+    en = pagina.replace('lang="it"', 'lang="en"').replace(BASE + nuovo, BASE + "en/" + nuovo)
+    os.makedirs(os.path.join(CARTELLA, "en"), exist_ok=True)
+    with open(os.path.join(CARTELLA, "en", "area-stampa.html"), "w", encoding="utf-8") as f:
+        f.write(en)
+
+
 def main():
     testi = leggi_testi()
     scrivi_rinvii()
@@ -288,6 +301,7 @@ def main():
         _, errore = aggiorna_pagina(os.path.join(CARTELLA, "en", nome), testi)
         if errore:
             errori.append("en/" + errore)
+    scrivi_rinvio_en()
     pagine = ["index.html"] + [p for p in fatte if p != "index.html" and p not in MAI_INDICIZZARE]
     scrivi_sitemap(pagine)
     print(f"{len(fatte)} pagine aggiornate, anche in en/ · indicizza: {INDICIZZA} · base: {BASE}")

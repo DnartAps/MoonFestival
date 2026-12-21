@@ -171,3 +171,37 @@
   });
   document.addEventListener('moon:lingua', function () { if (dlg && dlg.open && dlg.querySelector('.dlg-form')) { leggi(); disegna(); } });
 })();
+
+/* C99 · Modulo «Proponi una collaborazione» (pagina Sostieni): stesso script dei moduli e di Scrivici.
+   Arriva in «Contatti dal sito» e per email a info@associazionednart.it; «Grazie» solo dopo che lo script ha salvato. */
+(function () {
+  var form = document.querySelector('form[data-collaborazione]');
+  if (!form) return;
+  var CONF = window.MOON_MODULI_CONFIG || {};
+  var TESTI = window.MOON_TESTI || {};
+  var L = function () { return document.documentElement.lang === 'en' ? 'en' : 'it'; };
+  var t = function (k) { return (TESTI[k] || {})[L()] || k; };
+  var stato = form.querySelector('[role=status]'), btn = form.querySelector('button[type=submit]');
+  var idInvio = String(Date.now()) + Math.random().toString(36).slice(2, 8);
+  var v = function (n) { var el = form.elements[n]; return el ? String(el.value || '').trim() : ''; };
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (v('sito2')) return;                                   // trappola anti-spam
+    if (!CONF.url) { stato.hidden = false; stato.textContent = t('sost.form.grazie'); return; }   // senza script collegato (prove in locale)
+    var realta = v('realta');
+    var campi = [
+      { id: 'nome', etichetta: 'Nome', valore: v('nome') },
+      { id: 'email', etichetta: 'Email', valore: v('email') },
+      { id: 'cellulare', etichetta: 'Cellulare', valore: v('telefono') },
+      { id: 'messaggio', etichetta: 'Messaggio', valore: 'PROPOSTA DI COLLABORAZIONE · ' + realta + '\n\n' + v('messaggio') },
+      { id: 'realta', etichetta: 'Azienda o realtà', valore: realta },
+      { id: 'privacy', etichetta: 'Consenso · privacy', valore: form.elements.privacy.checked ? 'Sì' : 'No' }
+    ];
+    stato.hidden = false; stato.textContent = t('sost.form.invio'); btn.disabled = true;
+    fetch(CONF.url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ modulo: 'contatti', titolo: 'Proponi una collaborazione', lingua: L(), pagina: location.pathname, idInvio: idInvio, campi: campi, file: [] }) })
+      .then(function (r) { return r.json(); })
+      .then(function (d) { if (!d || !d.ok) throw new Error(d && d.errore); form.reset(); stato.textContent = t('sost.form.grazie'); })
+      .catch(function () { btn.disabled = false; stato.textContent = t('sost.form.errore'); });
+  });
+})();
