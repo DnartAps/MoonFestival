@@ -75,7 +75,7 @@ RINVII = {"il-festival.html": "festival", "open-call.html": "call", "info-utili.
           # C78: i vecchi indirizzi del sito su Adobe Portfolio (dalla sua sitemap del 21/12/2026) portano alle pagine nuove
           "home.html": "./", "sostieni-il-moon.html": "sostieni", "la-tua-cantina.html": "call-cantina",
           "gallery.html": "edizioni", "archivioprogramma2025.html": "edizioni", "il-festival25.html": "edizioni",
-          "network.html": "partner", "porta-in-scena-la-democrazia.html": "call", "1.html": "programma", "2.html": "programma"}
+          "network.html": "chi-siamo", "porta-in-scena-la-democrazia.html": "call", "1.html": "edizioni", "2.html": "edizioni"}
 
 # Edizione in corso (dati confermati: documento "contenuti", 2.)
 FESTIVAL = {
