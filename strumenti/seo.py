@@ -39,8 +39,8 @@ IMMAGINI_SEZIONE = {
                                "registrazione.html", "iscrizione-laboratori.html")},
     "programma.html": ("assets/img/condivisione/Stefano-Druetta_MoonFestival_3ed_performer-viola_condivisione.jpg",
                        "alt.Stefano-Druetta_MoonFestival_3ed_performer-viola"),
-    "call-moon-lab.html": ("assets/img/condivisione/Moon-Lab_MoonFestival_5ed_giovani-tavolo_condivisione.jpg",
-                           "alt.Moon-Lab_MoonFestival_5ed_giovani-tavolo"),
+    "call-moon-lab.html": ("assets/img/condivisione/Moon-Lab_MoonFestival_4ed_tende-giocoleria_condivisione.jpg",
+                           "alt.Moon-Lab_MoonFestival_4ed_tende-giocoleria"),
     # Simone 15/12: ogni pagina con una sua foto usa quella (la prima foto della pagina, 1200×630)
     "accessibilita.html": ("assets/img/condivisione/pagina-accessibilita_condivisione.jpg",
                            "alt.llum-collettivo_MoonFestival_5ed_tramonto-colline"),
@@ -69,7 +69,7 @@ IMMAGINI_SEZIONE = {
     "gallery-2026.html": ("assets/img/condivisione/pagina-gallery-2026_condivisione.jpg",
                           "alt.condivisione.gallery-2026"),
 }
-MAI_INDICIZZARE = {"cerca.html"}     # pagine di servizio: sempre noindex, fuori dalla sitemap
+MAI_INDICIZZARE = {"cerca.html", "area-stampa.html"}     # pagine di servizio: sempre noindex, fuori dalla sitemap
 # C128 · vecchi indirizzi delle pagine rinominate: pagine di rinvio scritte da questo script
 RINVII = {"il-festival.html": "festival", "open-call.html": "call", "info-utili.html": "info"}
 

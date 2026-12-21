@@ -5,7 +5,7 @@
 
    Tipi: testo, area (testo lungo), email, tel, data, numero, link, cap (5 cifre), comune (si sceglie tra i comuni
    del CAP, elenco in js/comuni-cap.js), scelta (una sola), scelte (più risposte), file, consenso (casella),
-   info (solo testo da leggere). Aggiornato dal foglio del 20/12/2026.
+   info (solo testo da leggere). Aggiornato dal foglio del 21/12/2026.
    "se": il campo compare solo se un altro campo ha un certo valore (vale: uno o più valori; non; piuDi).
    Un "se" su una pagina (blocco) apre la pagina intera solo con quella risposta.
    "fonte": opzioni prese dal programma (laboratori e loro turni). */
@@ -4877,7 +4877,20 @@ window.MOON_MODULI = {
        "it": "Bastano le più importanti, una per riga.",
        "en": "The most important ones are enough, one per line."
       }
-     },
+     }
+    ],
+    "intro": {
+     "it": "Puoi caricare i file qui sotto oppure incollare dei link. Foto in JPG o PNG, documenti in PDF, massimo 10 MB per file.",
+     "en": "You can upload files below or paste links. Photos as JPG or PNG, documents as PDF, up to 10 MB per file."
+    }
+   },
+   {
+    "id": "anche-la-luna-ha-le-sue-fasi-facoltativa",
+    "titolo": {
+     "it": "Anche la Luna ha le sue fasi (facoltativa)",
+     "en": "Even the Moon has its phases (optional)"
+    },
+    "campi": [
      {
       "id": "pausa_cura_info",
       "tipo": "info",
@@ -4899,11 +4912,7 @@ window.MOON_MODULI = {
       },
       "max": 2000
      }
-    ],
-    "intro": {
-     "it": "Puoi caricare i file qui sotto oppure incollare dei link. Foto in JPG o PNG, documenti in PDF, massimo 10 MB per file.",
-     "en": "You can upload files below or paste links. Photos as JPG or PNG, documents as PDF, up to 10 MB per file."
-    }
+    ]
    },
    {
     "id": "prima-di-salutarci",
