@@ -962,18 +962,15 @@ html.accessibile .lettura, html.accessibile .lettura a, html.accessibile .lettur
 /* ==========================================================================
    Video (ex css/video.css) · unito a sito.css il 22/11/2026 (C56)
    ========================================================================== */
-/* Video della Home da Vimeo (Cabina C2, C32 · Sarah 13, 22/11/2026)
-   Il riquadro ha esattamente il formato del video (16:9): a tutta larghezza, al vivo ai lati,
-   in altezza segue le sue proporzioni. Niente tagli e niente bande.
-   Bottoni rotondi in basso a destra: audio sì/no e pausa/play, bianchi su viola profondo al 72%.
-   Con «riduci movimento» il video è fermo e al centro c'è solo il tasto play (C9 · Sarah 29).
-   C88: il formato è quello dichiarato da Vimeo, scritto da /aggiorna-testi nella pagina (style="--formato: L / A"). */
-.video--vimeo {
-  position: relative; width: 100%; aspect-ratio: var(--formato, 16 / 9); height: auto; padding: 0; overflow: hidden; background: var(--mf-viola-profondo);
-}
-.video__iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; pointer-events: none; }
-.video__avvia { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); }
-.video__avvia svg { fill: currentColor; }
+/* Video d'apertura della Home (C139 · file del sito al posto di Vimeo)
+   Riquadro a tutta larghezza, al vivo ai lati, con il formato del file: 4:3 sul telefono (1080×810),
+   1920:700 dal computer. Anteprima sotto, il video appare quando parte. Bottone pausa/play in basso a destra. */
+.video--home { position: relative; width: 100%; aspect-ratio: 1080 / 810; overflow: hidden; background: var(--mf-viola-profondo); line-height: 0; }
+@media (min-width: 768px) { .video--home { aspect-ratio: 1920 / 700; } }
+.video--home__copertina, .video--home__copertina img, .video--home__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.video--home__video { opacity: 0; transition: opacity .4s ease; }
+.video--home.attivo .video--home__video { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .video--home__video { transition: none; } }
 .video__comandi { position: absolute; right: 16px; bottom: 16px; z-index: 1; display: flex; gap: 10px; }
 .video__bottone { display: grid; place-items: center; width: 52px; height: 52px; padding: 0;
   border: 2px solid #fff; border-radius: 50%; background: rgba(37, 27, 75, .72); color: #fff; fill: #fff; cursor: pointer; }
