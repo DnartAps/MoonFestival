@@ -316,7 +316,7 @@ def scrivi_rinvio_en():
         f.write(en)
 
 
-SPECIALI = {"404.html"}   # C161: pagine scritte da seo.py e fuori da sitemap, ricerca e pagine /en/
+SPECIALI = {"404.html", "link.html"}   # C161: pagine scritte da seo.py e fuori da sitemap, ricerca e pagine /en/
 
 
 def scrivi_404():
