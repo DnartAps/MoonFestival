@@ -324,22 +324,20 @@ def scrivi_404():
     capo = "\n".join([INIZIO, "<title>Pagina non trovata · Moon Festival</title>",
                       '<meta name="robots" content="noindex, follow">'] + favicon("") + [FINE])
     s = re.sub(re.escape(INIZIO) + r".*?" + re.escape(FINE), lambda _: capo, s, flags=re.S)
-    coll_it = [("/", "Home"), ("/call", "Open call"), ("/info", "Info utili"), ("/chi-siamo", "Chi siamo")]
-    coll_en = [("/", "Home"), ("/call", "Open call"), ("/info", "Info"), ("/chi-siamo", "About")]
-    def bottoni(coll):
+    testi = leggi_testi()          # C162: i testi della 404 stanno in js/testi.js (chiavi 404.*), come nelle slide
+    def T(chiave, lingua):
+        return testi[chiave][lingua]
+    urls = ["/", "/call", "/info", "/chi-siamo"]
+    def bottoni(lingua):
         return '<div class="gruppo-bottoni" style="margin-top:24px">' + "".join(
-            f'<a class="bottone" href="{u}"><span>{t}</span><svg aria-hidden="true"><use href="#freccia"/></svg></a>'
-            for u, t in coll) + "</div>"
+            f'<a class="bottone" href="{u}"><span>{T("404.link.%d" % i, lingua)}</span><svg aria-hidden="true"><use href="#freccia"/></svg></a>'
+            for i, u in enumerate(urls)) + "</div>"
     main = ('<main id="contenuto">\n<section class="sfondo-rosa"><div class="contenitore hero-pagina__inner">'
-            '<h1 class="h1">Questa pagina è finita fuori orbita.</h1>'
-            '<p class="lead">L’abbiamo cercata dappertutto: nelle cantine, sotto le scenografie, dietro la chiesa. Niente. '
-            'Forse l’indirizzo è cambiato con il sito nuovo, forse non è mai esistita. Intanto, da qui si torna sulla Terra:</p>'
-            + bottoni(coll_it) + '</div></section>\n'
+            f'<h1 class="h1">{T("404.h1", "it")}</h1><p class="lead">{T("404.lead", "it")}</p>'
+            + bottoni("it") + '</div></section>\n'
             '<section class="sfondo-bianco sezione"><div class="contenitore" lang="en">'
-            '<h2 class="h2">This page has drifted out of orbit.</h2>'
-            '<p class="lead">We looked everywhere: in the cellars, under the sets, behind the church. Nothing. '
-            'Maybe the address changed with the new site, maybe it never existed. In the meantime, here is the way back to Earth:</p>'
-            + bottoni(coll_en) + '</div></section>\n</main>')
+            f'<h2 class="h2">{T("404.h1", "en")}</h2><p class="lead">{T("404.lead", "en")}</p>'
+            + bottoni("en") + '</div></section>\n</main>')
     s = re.sub(r"<main\b.*?</main>", lambda _: main, s, flags=re.S)
     s = re.sub(r'\s*<div class="lingue".*?</div>', "", s, count=1, flags=re.S)   # il cambio lingua qui non ha una pagina «gemella»
     s = re.sub(r' data-interno="[^"]*"', "", s)
