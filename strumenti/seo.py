@@ -183,6 +183,10 @@ def blocco(nome_file, chiave, titolo, descr, alt, radice="", lingua="it", pagina
         f'<meta property="og:image:height" content="{IMMAGINE_H}">',
         f'<meta property="og:image:alt" content="{e(alt)}">',
         '<meta name="twitter:card" content="summary_large_image">',
+        f'<meta name="twitter:title" content="{e(titolo)}">',
+        f'<meta name="twitter:description" content="{e(descr)}">',
+        f'<meta name="twitter:image" content="{img}">',
+        f'<meta name="twitter:image:alt" content="{e(alt)}">',
     ]
     if nome_file == "index.html":
         righe.append('<script type="application/ld+json">\n'
@@ -272,7 +276,7 @@ def scrivi_sitemap(pagine):
     with open(os.path.join(CARTELLA, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write("\n".join(righe) + "\n")
     with open(os.path.join(CARTELLA, "robots.txt"), "w", encoding="utf-8") as f:
-        f.write("User-agent: *\nAllow: /\nDisallow: /strumenti/\n\nSitemap: " + BASE + "sitemap.xml\n")
+        f.write("User-agent: *\nContent-Signal: search=yes, ai-input=yes, ai-train=no\nAllow: /\nDisallow: /strumenti/\n\nSitemap: " + BASE + "sitemap.xml\n")
 
 
 def scrivi_rinvii():

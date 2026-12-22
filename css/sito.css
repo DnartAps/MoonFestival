@@ -1164,3 +1164,6 @@ html.accessibile .cookie a:focus-visible, html.accessibile .cookie__b:focus-visi
 .modulo-esito__titolo { margin: 0 0 8px; font-size: clamp(22px, 3vw, 30px); line-height: 1.15; font-weight: 700; letter-spacing: -.02em; }
 .modulo-esito p { margin: 0 0 8px; font-size: 17px; }
 html.accessibile .modulo-esito { background: #fff; border-color: var(--acc-scuro, #251B4B); }
+
+/* C163 · Foto in WebP con riserva JPG: il <picture> senza classe non crea un riquadro suo, le foto si dispongono come prima */
+picture:not([class]) { display: contents; }
