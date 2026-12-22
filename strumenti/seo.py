@@ -93,7 +93,7 @@ SOCIAL = [
     "https://www.instagram.com/moonfestival_/",
     "https://www.facebook.com/MoonFestival2023",
 ]
-EMAIL = "info@associazionednart.it"
+# C158: l'indirizzo email non sta più nel sito (nemmeno nei dati strutturati); si scrive con il modulo Scrivici
 # ----------------------------------------------
 
 CARTELLA = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -176,7 +176,7 @@ def dati_strutturati(descr):
     f = FESTIVAL
     organizzazione = {
         "@type": "Organization", "@id": BASE + "#dnart", "name": "Dnart APS",
-        "email": EMAIL, "taxID": "97709700013",
+        "url": BASE + "chi-siamo", "taxID": "97709700013",
     }
     return {
         "@context": "https://schema.org",
@@ -194,7 +194,9 @@ def dati_strutturati(descr):
                           "address": {"@type": "PostalAddress", "addressLocality": f["comune"],
                                       "postalCode": f["cap"], "addressRegion": f["provincia"],
                                       "addressCountry": "IT"}},
-             "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR", "url": BASE},
+             "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR", "url": BASE,
+                        "availability": "https://schema.org/InStock", "validFrom": "2026-12-21"},
+             # C159: "performer" NON si inventa; si aggiunge ad agosto 2027 con il Programma, dai Confermat* del Master spettacoli
              "organizer": {"@id": BASE + "#dnart"},
              "sameAs": SOCIAL},
         ],

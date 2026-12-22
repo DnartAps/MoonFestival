@@ -56,6 +56,7 @@
       if (window.MOON_PERIODO_FORZATO) q.push('periodo=' + window.MOON_PERIODO_FORZATO);
       a.setAttribute('href', q.length ? base.replace(/(#|$)/, '?' + q.join('&') + '$1') : base);
     });
+    scriviEmail();                                  // C158: dopo ogni riscrittura dei testi
     document.dispatchEvent(new CustomEvent('moon:lingua', { detail: lingua }));
   }
 
@@ -105,6 +106,17 @@
     }
   }
 
+  /* ---------- Indirizzo email protetto (C158, 22/12/2026) ----------
+     L'indirizzo non sta nel codice HTML: si scrive qui, quando la pagina è aperta, solo dove serve per legge
+     (Privacy: titolare e diritti). <span data-email> = info@, <span data-email="registrazione"> = registrazione@.
+     Senza JavaScript resta la scritta «indirizzo visibile con JavaScript attivo». */
+  function scriviEmail() {
+    document.querySelectorAll('[data-email]').forEach(function (el) {
+      var chi = el.getAttribute('data-email') || 'info';
+      el.textContent = chi + String.fromCharCode(64) + ['associazionednart', 'it'].join('.');
+    });
+  }
+
   /* ---------- Blocchi foto + testo sempre alternati (C138, 21/12/2026) ----------
      Il lato della foto si ricalcola sui blocchi visibili, nell'ordine della pagina: un blocco nascosto dal periodo
      o dal foglio Interruttori non lascia mai due foto dallo stesso lato. Il primo blocco visibile tiene il lato
@@ -145,6 +157,7 @@
     applicaPeriodo();
     applicaApprofondimenti();
     alternaLati();
+    scriviEmail();
     /* Selettore della stagione nel footer: segna quella attiva e mantiene la lingua */
     document.querySelectorAll('[data-periodo-link]').forEach(function (a) {
       var per = a.getAttribute('data-periodo-link');

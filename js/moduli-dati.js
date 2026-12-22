@@ -5,7 +5,7 @@
 
    Tipi: testo, area (testo lungo), email, tel, data, numero, link, cap (5 cifre), comune (si sceglie tra i comuni
    del CAP, elenco in js/comuni-cap.js), scelta (una sola), scelte (più risposte), file, consenso (casella),
-   info (solo testo da leggere). Aggiornato dal foglio del 21/12/2026.
+   info (solo testo da leggere). Aggiornato dal foglio del 22/12/2026.
    "se": il campo compare solo se un altro campo ha un certo valore (vale: uno o più valori; non; piuDi).
    Un "se" su una pagina (blocco) apre la pagina intera solo con quella risposta.
    "fonte": opzioni prese dal programma (laboratori e loro turni). */
@@ -5352,8 +5352,8 @@ window.MOON_MODULI = {
       "tipo": "consenso",
       "obbl": true,
       "et": {
-       "it": "Ho capito: la convenzione la attivo io, chiedendo alla segreteria della mia scuola o del mio ente di scrivere a info@associazionednart.it.",
-       "en": "I understand: I set up the agreement myself, by asking my school's or institution's office to write to info@associazionednart.it."
+       "it": "Ho capito: la convenzione la attivo io, chiedendo alla segreteria della mia scuola o del mio ente di scrivere a {email}.",
+       "en": "I understand: I set up the agreement myself, by asking my school's or institution's office to write to {email}."
       },
       "aiuto": {
        "it": "Noi non contattiamo la segreteria: aspettiamo che sia lei a cercarci. Poi i moduli li compiliamo noi.",
@@ -8611,8 +8611,8 @@ window.MOON_MODULI = {
        "en": "During the Moon Walk and the festival we take photos and videos to tell their story and promote them, also together with Moon Festival partners and supporters. I authorise the use of images in which I appear."
       },
       "aiuto": {
-       "it": "Se vuoi che togliamo una foto o un video in cui ci sei, scrivici a info@associazionednart.it.",
-       "en": "If you want us to remove a photo or video you appear in, write to info@associazionednart.it."
+       "it": "Se vuoi che togliamo una foto o un video in cui ci sei, scrivici con il modulo «Contatti», in fondo a ogni pagina del sito.",
+       "en": "If you want us to remove a photo or video you appear in, write to us using the “Contact” form at the bottom of every page of the site."
       }
      },
      {
@@ -9442,8 +9442,8 @@ window.MOON_MODULI = {
        "en": "During the festival we take photos and videos to tell its story and promote it, also together with Moon Festival partners and supporters. I authorise the use of images in which I and the people I register with me appear."
       },
       "aiuto": {
-       "it": "Ho informato chi viene con me; per chi ha meno di 18 anni, sono il genitore o chi ne ha la responsabilità. Se vuoi che togliamo una foto o un video, scrivici a info@associazionednart.it.",
-       "en": "I have told the people coming with me; for anyone under 18, I am their parent or the person responsible for them. If you want us to remove a photo or video, write to info@associazionednart.it."
+       "it": "Ho informato chi viene con me; per chi ha meno di 18 anni, sono il genitore o chi ne ha la responsabilità. Se vuoi che togliamo una foto o un video, scrivici con il modulo «Contatti», in fondo a ogni pagina del sito.",
+       "en": "I have told the people coming with me; for anyone under 18, I am their parent or the person responsible for them. If you want us to remove a photo or video, write to us using the “Contact” form at the bottom of every page of the site."
       }
      },
      {
@@ -9786,8 +9786,8 @@ window.MOON_MODULI = {
        "en": "During the festival we take photos and videos to tell its story and promote it, also together with Moon Festival partners and supporters. I authorise the use of images in which I and the people I register with me appear."
       },
       "aiuto": {
-       "it": "Ho informato chi viene con me; per chi ha meno di 18 anni, sono il genitore o chi ne ha la responsabilità. Se vuoi che togliamo una foto o un video, scrivici a info@associazionednart.it.",
-       "en": "I have told the people coming with me; for anyone under 18, I am their parent or the person responsible for them. If you want us to remove a photo or video, write to info@associazionednart.it."
+       "it": "Ho informato chi viene con me; per chi ha meno di 18 anni, sono il genitore o chi ne ha la responsabilità. Se vuoi che togliamo una foto o un video, scrivici con il modulo «Contatti», in fondo a ogni pagina del sito.",
+       "en": "I have told the people coming with me; for anyone under 18, I am their parent or the person responsible for them. If you want us to remove a photo or video, write to us using the “Contact” form at the bottom of every page of the site."
       }
      },
      {

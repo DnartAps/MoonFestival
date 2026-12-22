@@ -42,7 +42,7 @@
     errTelCorto: t('Il numero sembra troppo corto.', 'The number looks too short.'),
     errConsenso: t('Per inviare serve il tuo consenso.', 'We need your consent to send this.'),
     invio: t('Invio in corso…', 'Sending…'),
-    ko: t('Non siamo riusciti a inviare. Riprova tra poco oppure scrivi a info@associazionednart.it.', 'We could not send this. Try again shortly or write to info@associazionednart.it.'),
+    ko: t('Non siamo riusciti a inviare. Riprova tra poco.', 'We could not send this. Try again shortly.'),
     prova: t('Modalità prova: il sito non è ancora collegato al foglio Google, quindi nulla è stato inviato.', 'Test mode: the site is not yet connected to the Google sheet, so nothing was sent.'),
     altro: t('Chiudi', 'Close')
   };
@@ -173,7 +173,7 @@
 })();
 
 /* C99 · Modulo «Proponi una collaborazione» (pagina Sostieni): stesso script dei moduli e di Scrivici.
-   Arriva in «Contatti dal sito» e per email a info@associazionednart.it; «Grazie» solo dopo che lo script ha salvato. */
+   Arriva in «Contatti dal sito» e per email alla casella dell'associazione; «Grazie» solo dopo che lo script ha salvato. */
 (function () {
   var form = document.querySelector('form[data-collaborazione]');
   if (!form) return;

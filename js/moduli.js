@@ -36,7 +36,9 @@
   if (!F) return;
   var CONF = window.MOON_MODULI_CONFIG || {};
   var L = function () { return document.documentElement.getAttribute('lang') === 'en' ? 'en' : 'it'; };
-  var tx = function (o) { return o ? (o[L()] || o.it) : ''; };
+  /* C158: l'indirizzo email non sta scritto nel file: dove un testo dei moduli lo richiede c'è {email} e si compone qui */
+  var EMAIL = function () { return 'info' + String.fromCharCode(64) + ['associazionednart', 'it'].join('.'); };
+  var tx = function (o) { return o ? String(o[L()] || o.it).replace(/\{email\}/g, EMAIL()) : ''; };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
 
   var UI = {
@@ -60,9 +62,9 @@
         rete: 'La connessione si è interrotta. Le tue risposte sono ancora qui: controlla la rete e riprova.' },
       invio: 'Invio in corso, non chiudere la pagina…', okTit: 'Grazie, abbiamo ricevuto la tua candidatura.',
       okTesto: function (e) { return 'Ti scriveremo ' + (e ? 'all’indirizzo ' + e : 'via email') + '. Se non trovi la nostra risposta, controlla anche nello spam.'; },
-      koTit: 'L’invio non è riuscito.', koTesto: 'Le tue risposte sono ancora qui. Riprova tra poco; se il problema continua scrivici a info@associazionednart.it.',
+      koTit: 'L’invio non è riuscito.', koTesto: 'Le tue risposte sono ancora qui. Riprova tra poco; se il problema continua scrivici con il modulo «Contatti», in fondo alla pagina.',
       provaTit: 'Modulo di prova: niente è stato inviato.', provaTesto: 'Quando il sito sarà collegato al foglio Google, queste risposte arriveranno lì. Ecco cosa verrebbe inviato:',
-      chiuso: 'Le candidature per questa call sono chiuse. Se hai una proposta scrivici a info@associazionednart.it.', bozza: 'Bozza salvata su questo dispositivo.',
+      chiuso: 'Le candidature per questa call sono chiuse. Se hai una proposta scrivici con il modulo «Contatti», in fondo alla pagina.', bozza: 'Bozza salvata su questo dispositivo.',
       avanti: 'Avanti', indietro: 'Indietro', passo: function (i, n) { return 'Passo ' + i + ' di ' + n; }, passi: 'Passi del modulo', fatto: 'completato', attuale: 'passo attuale',
       errCap: 'Il CAP ha 5 cifre.', errComune: 'Scegli il comune.', comunePrima: 'Scrivi prima il CAP: qui compariranno i comuni.',
       comuneScegli: 'Scegli…', comuneNonTrovato: 'Non troviamo questo CAP nel nostro elenco: scrivi il nome del comune.',
@@ -94,9 +96,9 @@
         rete: 'The connection dropped. Your answers are still here: check your network and try again.' },
       invio: 'Sending, please do not close the page…', okTit: 'Thank you, we have received your application.',
       okTesto: function (e) { return 'We will write to you ' + (e ? 'at ' + e : 'by email') + '. If you cannot find our reply, check your spam folder too.'; },
-      koTit: 'Sending failed.', koTesto: 'Your answers are still here. Try again shortly; if the problem continues write to info@associazionednart.it.',
+      koTit: 'Sending failed.', koTesto: 'Your answers are still here. Try again shortly; if the problem continues write to us using the “Contact” form at the bottom of the page.',
       provaTit: 'Test form: nothing has been sent.', provaTesto: 'Once the website is connected to the Google Sheet, these answers will go there. This is what would be sent:',
-      chiuso: 'Applications for this call are closed. If you have a proposal, write to info@associazionednart.it.', bozza: 'Draft saved on this device.',
+      chiuso: 'Applications for this call are closed. If you have a proposal, write to us using the “Contact” form at the bottom of the page.', bozza: 'Draft saved on this device.',
       avanti: 'Next', indietro: 'Back', passo: function (i, n) { return 'Step ' + i + ' of ' + n; }, passi: 'Form steps', fatto: 'completed', attuale: 'current step',
       errCap: 'The postcode has 5 digits.', errComune: 'Choose your town.', comunePrima: 'Enter the postcode first: the towns will appear here.',
       comuneScegli: 'Choose…', comuneNonTrovato: 'We cannot find this postcode in our list: type the name of your town.',
