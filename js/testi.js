@@ -97,6 +97,7 @@ window.MOON_TESTI = {
  "gen.vai": {"it": "Vai al contenuto", "en": "Skip to content"},
  "gen.noscript.modulo": {"it": "Per compilare il modulo serve JavaScript attivo nel browser.", "en": "To fill in the form you need JavaScript turned on in your browser."},
  "gen.chiudi": {"it": "Chiudi", "en": "Close"},
+ "alt.MoonFestival_formazione-microfono": {"it": "Una donna parla al microfono davanti a uno striscione con la scritta Moon, in un cortile, con il pubblico seduto in primo piano.", "en": "A woman speaks into a microphone in front of a banner that reads Moon, in a courtyard, with the audience seated in the foreground."},
  "alt.MoonFestival_mano-metro-soglia": {"it": "Una mano con dei tatuaggi misura con un metro a nastro la soglia di una porta.", "en": "A hand with tattoos measures a doorstep with a tape measure."},
  "credito.Simone-Dipietro_EsSere-Arte_2ed_stanza-rossa": {"it": "© Simone Dipietro · EsSere Arte · 2ª edizione", "en": "© Simone Dipietro · EsSere Arte · 2nd edition"},
  "alt.Simone-Dipietro_EsSere-Arte_2ed_stanza-rossa": {"it": "In una stanza illuminata di rosso, tre persone vestite di bianco si esibiscono a lume di candela davanti a un pubblico vicinissimo.", "en": "In a room lit in red, three people dressed in white perform by candlelight in front of an audience sitting very close."},
