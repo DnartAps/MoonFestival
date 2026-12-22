@@ -138,7 +138,27 @@ def radice_di(percorso):
     return "" if cartella == "." else "../" * (cartella.count(os.sep) + 1)
 
 
-def blocco(nome_file, chiave, titolo, descr, alt, radice="", lingua="it"):
+def briciole(s, lingua, nome_file):
+    """C161: BreadcrumbList uguale al percorso già visibile in testata (<nav class=\"percorso\">)."""
+    m = re.search(r'<nav class="percorso"[^>]*>(.*?)</nav>', s, re.S)
+    if not m:
+        return None
+    voci = []
+    for a in re.finditer(r'<a href="([^"]*)"[^>]*>(.*?)</a>|<span aria-current="page"[^>]*>(.*?)</span>', m.group(1), re.S):
+        testo = re.sub(r"<[^>]+>", "", a.group(2) or a.group(3) or "").strip()
+        if a.group(2) is not None:
+            href = a.group(1)
+            href = "" if href in ("./", ".", "") else href
+            voci.append((testo, BASE + ("en/" if lingua == "en" else "") + href))
+        else:
+            voci.append((testo, url_pagina(nome_file, lingua)))
+    if len(voci) < 2:
+        return None
+    return {"@context": "https://schema.org", "@type": "BreadcrumbList",
+            "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": t, "item": u} for i, (t, u) in enumerate(voci)]}
+
+
+def blocco(nome_file, chiave, titolo, descr, alt, radice="", lingua="it", pagina_html=""):
     url = url_pagina(nome_file, lingua)
     url_it, url_en = url_pagina(nome_file, "it"), url_pagina(nome_file, "en")
     img = BASE + (IMMAGINI_SEZIONE.get(nome_file) or (IMMAGINE,))[0]
@@ -168,6 +188,10 @@ def blocco(nome_file, chiave, titolo, descr, alt, radice="", lingua="it"):
         righe.append('<script type="application/ld+json">\n'
                      + json.dumps(dati_strutturati(descr), ensure_ascii=False, indent=1)
                      + '\n</script>')
+    elif pagina_html:
+        b = briciole(pagina_html, lingua, nome_file)
+        if b:
+            righe.append('<script type="application/ld+json">\n' + json.dumps(b, ensure_ascii=False, indent=1) + '\n</script>')
     righe.append(FINE)
     return "\n".join(righe)
 
@@ -218,7 +242,7 @@ def aggiorna_pagina(percorso, testi):
         return None, f"{nome}: mancano titolo.{chiave} o descr.{chiave} in js/testi.js"
     sez = IMMAGINI_SEZIONE.get(nome)
     alt = testi[sez[1]][lingua] if sez else testi["seo.immagine.alt"][lingua]
-    nuovo = blocco(nome, chiave, titolo, descr, alt, radice_di(percorso), lingua)
+    nuovo = blocco(nome, chiave, titolo, descr, alt, radice_di(percorso), lingua, s)
     if INIZIO in s:
         s = re.sub(re.escape(INIZIO) + r".*?" + re.escape(FINE), lambda _: nuovo, s, flags=re.S)
     else:
@@ -288,18 +312,56 @@ def scrivi_rinvio_en():
         f.write(en)
 
 
+SPECIALI = {"404.html"}   # C161: pagine scritte da seo.py e fuori da sitemap, ricerca e pagine /en/
+
+
+def scrivi_404():
+    """C161: 404.html (GitHub Pages la mostra per ogni indirizzo che non esiste, anche dentro /en/).
+    Stessa testata e stesso piè di pagina del sito (presi da accessibilita-sito.html), percorsi dalla radice
+    perché la pagina può comparire a qualsiasi profondità, noindex; italiano sopra e inglese sotto."""
+    with open(os.path.join(CARTELLA, "accessibilita-sito.html"), encoding="utf-8") as f:
+        s = f.read()
+    capo = "\n".join([INIZIO, "<title>Pagina non trovata · Moon Festival</title>",
+                      '<meta name="robots" content="noindex, follow">'] + favicon("") + [FINE])
+    s = re.sub(re.escape(INIZIO) + r".*?" + re.escape(FINE), lambda _: capo, s, flags=re.S)
+    coll_it = [("/", "Home"), ("/call", "Open call"), ("/info", "Info utili"), ("/chi-siamo", "Chi siamo")]
+    coll_en = [("/", "Home"), ("/call", "Open call"), ("/info", "Info"), ("/chi-siamo", "About")]
+    def bottoni(coll):
+        return '<div class="gruppo-bottoni" style="margin-top:24px">' + "".join(
+            f'<a class="bottone" href="{u}"><span>{t}</span><svg aria-hidden="true"><use href="#freccia"/></svg></a>'
+            for u, t in coll) + "</div>"
+    main = ('<main id="contenuto">\n<section class="sfondo-rosa"><div class="contenitore hero-pagina__inner">'
+            '<h1 class="h1">Questa pagina è finita fuori orbita.</h1>'
+            '<p class="lead">L’abbiamo cercata dappertutto: nelle cantine, sotto le scenografie, dietro la chiesa. Niente. '
+            'Forse l’indirizzo è cambiato con il sito nuovo, forse non è mai esistita. Intanto, da qui si torna sulla Terra:</p>'
+            + bottoni(coll_it) + '</div></section>\n'
+            '<section class="sfondo-bianco sezione"><div class="contenitore" lang="en">'
+            '<h2 class="h2">This page has drifted out of orbit.</h2>'
+            '<p class="lead">We looked everywhere: in the cellars, under the sets, behind the church. Nothing. '
+            'Maybe the address changed with the new site, maybe it never existed. In the meantime, here is the way back to Earth:</p>'
+            + bottoni(coll_en) + '</div></section>\n</main>')
+    s = re.sub(r"<main\b.*?</main>", lambda _: main, s, flags=re.S)
+    s = re.sub(r'\s*<div class="lingue".*?</div>', "", s, count=1, flags=re.S)   # il cambio lingua qui non ha una pagina «gemella»
+    s = re.sub(r' data-interno="[^"]*"', "", s)
+    s = re.sub(r'\b(href|src|action)="(?!https?:|/|#|mailto:|tel:|data:)([^"]*)"',
+               lambda m: f'{m.group(1)}="/' + (m.group(2)[2:] if m.group(2).startswith("./") else ("" if m.group(2) == "." else m.group(2))) + '"', s)
+    with open(os.path.join(CARTELLA, "404.html"), "w", encoding="utf-8") as f:
+        f.write(s)
+
+
 def main():
     testi = leggi_testi()
     scrivi_rinvii()
+    scrivi_404()
     fatte, errori = [], []
     for percorso in sorted(glob.glob(os.path.join(CARTELLA, "*.html"))):
-        if os.path.basename(percorso) in RINVII:
+        if os.path.basename(percorso) in RINVII or os.path.basename(percorso) in SPECIALI:
             continue
         nome, errore = aggiorna_pagina(percorso, testi)
         (errori.append(errore) if errore else fatte.append(nome))
     # C103 · pagine inglesi: scritte dalle italiane appena aggiornate, poi il blocco SEO in inglese
     import inglese
-    for nome in inglese.genera(escluse=tuple(RINVII), testi=testi):
+    for nome in inglese.genera(escluse=tuple(RINVII) + tuple(SPECIALI), testi=testi):
         _, errore = aggiorna_pagina(os.path.join(CARTELLA, "en", nome), testi)
         if errore:
             errori.append("en/" + errore)

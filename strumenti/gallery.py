@@ -187,7 +187,7 @@ def pagina(anno, dati):
     open(os.path.join(CARTELLA, f"gallery-{anno}.html"), "w", encoding="utf-8").write(s)
     # testi della pagina
     T = dict(GENERALI)
-    T[f"titolo.gallery-{anno}"] = ("Prove che è successo davvero · Moon Festival", "Proof that it really happened · Moon Festival")  # C129: l'anno sta in descr
+    T[f"titolo.gallery-{anno}"] = (f"Gallery {anno} · Prove che è successo davvero · Moon Festival", f"Gallery {anno} · Proof it really happened · Moon Festival")  # C161: l'anno davanti, titoli diversi
     T[f"descr.gallery-{anno}"] = (f"Le foto del Moon Festival {anno}: {tot} immagini dal borgo di San Raffaele Cimena.",
                                   f"Photos from Moon Festival {anno}: {tot} images from the village of San Raffaele Cimena.")
     T[f"gal.{anno}.o"] = (f"Gallery · {ordinale(EDIZIONE[anno], 'it')} edizione", f"Gallery · {ordinale(EDIZIONE[anno], 'en')} edition")

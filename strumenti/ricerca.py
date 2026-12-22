@@ -16,7 +16,7 @@ import re
 from html.parser import HTMLParser
 
 CARTELLA = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ESCLUSE = {"cerca.html", "il-festival.html", "open-call.html", "info-utili.html", "area-stampa.html"}  # C128: le ultime tre sono rinvii
+ESCLUSE = {"cerca.html", "il-festival.html", "open-call.html", "info-utili.html", "area-stampa.html", "404.html"}  # C128: le ultime tre sono rinvii
 # contenitori che diventano una voce della ricerca
 CONTENITORI = {"section", "details"}
 # parti della pagina che non si indicizzano (menu, sottomenu, percorso, moduli)

@@ -215,5 +215,5 @@ if __name__ == "__main__":
         controlla()
     else:
         import seo
-        fatte = genera(escluse=tuple(seo.RINVII))
+        fatte = genera(escluse=tuple(seo.RINVII) + tuple(seo.SPECIALI))
         print(f"{len(fatte)} pagine scritte in en/ (il blocco SEO lo scrive seo.py)")
